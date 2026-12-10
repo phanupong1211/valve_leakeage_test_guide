@@ -224,8 +224,8 @@
           </div>
           <div class="res-box allow">
             <p class="res-lbl">เกณฑ์สูงสุดที่ยอมรับได้ (Max Allowable)</p>
-            <div class="res-val" id="out-allow">1.0</div>
-            <div class="res-unit" id="out-allow-unit">mL/min</div>
+            <div class="res-val" id="out-allow">12,505</div>
+            <div class="res-unit" id="out-allow-unit">mL/min (Std Air)</div>
           </div>
         </div>
 
@@ -263,7 +263,7 @@
         <div class="field">
           <label for="std-select">มาตรฐานที่ใช้ทดสอบ (Test Standard)</label>
           <select id="std-select">
-            <option value="fci702">ANSI/FCI 70-2-2006 (Control Valve Seat Leakage)</option>
+            <option value="fci702" selected>ANSI/FCI 70-2-2006 (Control Valve Seat Leakage)</option>
             <option value="iso5208">ISO 5208 3rd Ed. (Industrial Valve Pressure Tests)</option>
             <option value="api598">API 598 8th Ed. (Valve Inspection & Testing)</option>
           </select>
@@ -277,10 +277,10 @@
               <option value="20">DN 20 (3/4")</option>
               <option value="25">DN 25 (1")</option>
               <option value="40">DN 40 (1-1/2")</option>
-              <option value="50" selected>DN 50 (2")</option>
+              <option value="50">DN 50 (2")</option>
               <option value="65">DN 65 (2-1/2")</option>
               <option value="80">DN 80 (3")</option>
-              <option value="100">DN 100 (4")</option>
+              <option value="100" selected>DN 100 (4")</option>
               <option value="150">DN 150 (6")</option>
               <option value="200">DN 200 (8")</option>
               <option value="250">DN 250 (10")</option>
@@ -292,7 +292,7 @@
             <label for="fluid-select">ตัวกลางทดสอบ (Test Fluid)</label>
             <select id="fluid-select">
               <option value="water">น้ำ (Liquid / Water)</option>
-              <option value="air">อากาศ / ก๊าซ (Air / Gas)</option>
+              <option value="air" selected>อากาศ / ก๊าซ (Air / Gas)</option>
             </select>
           </div>
         </div>
@@ -313,10 +313,10 @@
             <div class="field">
               <label for="cv-val">ค่า Cv (หรือ Kvs)</label>
               <div class="row-input" style="grid-template-columns:1fr 74px;">
-                <input id="cv-val" type="number" min="0.01" step="any" inputmode="decimal" value="40">
+                <input id="cv-val" type="number" min="0.01" step="any" inputmode="decimal" value="100">
                 <select id="cv-unit" aria-label="หน่วย Cv หรือ Kvs">
                   <option value="cv">Cv</option>
-                  <option value="kvs">Kvs</option>
+                  <option value="kvs" selected>Kvs</option>
                 </select>
               </div>
             </div>
@@ -330,7 +330,7 @@
             </div>
             <div class="field">
               <label for="port-in">ขนาด Port / Seat Ø (นิ้ว)</label>
-              <input id="port-in" type="number" min="0.25" step="any" inputmode="decimal" value="2">
+              <input id="port-in" type="number" min="0.25" step="any" inputmode="decimal" value="4">
               <p class="hint">ใช้คำนวณ Class V และ Class VI</p>
             </div>
           </div>
@@ -625,7 +625,6 @@
       return new Intl.NumberFormat('en-US', { maximumSignificantDigits: 6, maximumFractionDigits: 4 }).format(n);
     }
 
-    // FCI 70-2 Class VI Table (Port diameter in inches -> max bubbles/min)
     function getFciClassVIBubbles(portInch) {
       const table = [
         [1, 1], [1.5, 2], [2, 3], [2.5, 4], [3, 6],
@@ -637,7 +636,6 @@
       return Math.round(portInch * 7);
     }
 
-    // API 598 Table 6 (Metal-seated Gate/Globe/Ball: DN -> {liqDrops, gasBubbles})
     function getApi598Allowable(dn, seatType, fluid) {
       if (seatType === 'resilient') return { val: 0, unit: fluid === 'water' ? 'drops/min' : 'bubbles/min', mlMin: 0 };
       if (seatType === 'check') {
@@ -725,7 +723,7 @@
           } else {
             // ANSI/FCI 70-2 Air leakage (SCFH -> mL/min at standard conditions)
             const p1Psia = dpPsi + 14.696;
-            const scfh = pct * (1360 * 0.017) * cv * Math.sqrt(Math.max(0, dpPsi * p1Psia)) / 10;
+            const scfh = pct * (1360 * 0.017) * cv * Math.sqrt(Math.max(0, dpPsi * p1Psia)) * 17.286;
             allowMlMin = scfh * 471.9474;
             allowDisplayVal = fmt(allowMlMin);
             allowDisplayUnit = 'mL/min (Std Air)';
@@ -815,13 +813,13 @@
     document.getElementById('btn-calc').addEventListener('click', calculate);
     document.getElementById('btn-reset').addEventListener('click', () => {
       stdSelect.value = 'fci702';
-      dnSelect.value = '50';
-      fluidSelect.value = 'water';
+      dnSelect.value = '100';
+      fluidSelect.value = 'air';
       fciClass.value = 'IV';
-      cvVal.value = '40';
-      cvUnit.value = 'cv';
+      cvVal.value = '100';
+      cvUnit.value = 'kvs';
       fciDp.value = '3.5';
-      portIn.value = '2';
+      portIn.value = '4';
       volVal.value = '5';
       volUnit.value = 'ml';
       timeVal.value = '1';
