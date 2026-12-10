@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>ValveFlow Mobile — Valve Leakage Rate Calculator</title>
+  <title>ValveFlow Mobile Pro — Standard Leakage & Test Guide</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -25,13 +25,10 @@
     button:focus-visible,input:focus-visible,select:focus-visible {
       outline:3px solid #71c9d2; outline-offset:2px;
     }
-    .app { max-width:520px; margin:0 auto; min-height:100dvh; padding:14px 14px 44px; }
+    .app { max-width:540px; margin:0 auto; min-height:100dvh; padding:14px 14px 48px; }
 
     /* Topbar */
-    .topbar {
-      display:flex; align-items:center; justify-content:space-between; gap:10px;
-      margin-bottom:14px;
-    }
+    .topbar { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; }
     .brand { display:flex; align-items:center; gap:11px; }
     .brand-icon {
       width:42px; height:42px; border-radius:13px; background:var(--navy);
@@ -47,7 +44,7 @@
     }
     .pill svg { width:13px; height:13px; }
 
-    /* Segmented Tabs */
+    /* Sticky Tabs */
     .tabs {
       display:grid; grid-template-columns:repeat(3,1fr); gap:6px;
       background:#e3eef4; padding:5px; border-radius:15px; margin-bottom:14px;
@@ -77,7 +74,8 @@
     }
     .sec-icon svg { width:18px; height:18px; }
     h2 { margin:0; font-size:16px; font-weight:700; color:var(--navy); }
-    h3 { margin:0 0 8px; font-size:14px; font-weight:700; color:var(--navy); }
+    h3 { margin:14px 0 8px; font-size:14px; font-weight:700; color:var(--navy); }
+    h3:first-of-type { margin-top:4px; }
 
     /* Result Card */
     .result-card {
@@ -86,23 +84,36 @@
     }
     .result-card h2 { color:#fff; }
     .result-card .sec-icon { background:rgba(255,255,255,.14); color:#9ce4df; }
-    .res-sub { margin:0 0 4px; font-size:12px; color:#b5d2dd; }
-    .res-main {
-      display:flex; align-items:baseline; flex-wrap:wrap; gap:8px;
+    .res-grid {
+      display:grid; grid-template-columns:1fr 1fr; gap:10px;
       padding-bottom:14px; border-bottom:1px solid rgba(255,255,255,.16);
     }
-    .res-main strong { font-size:clamp(32px,9vw,44px); font-weight:700; line-height:1.15; letter-spacing:-.03em; }
-    .res-main span { font-size:15px; font-weight:600; color:#9ce4df; }
+    .res-box {
+      background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.12);
+      border-radius:14px; padding:11px 12px;
+    }
+    .res-box.allow { background:rgba(156,228,223,.14); border-color:rgba(156,228,223,.3); }
+    .res-lbl { font-size:11px; color:#b5d2dd; margin:0 0 3px; }
+    .res-val { font-size:clamp(20px,5.5vw,26px); font-weight:700; line-height:1.15; color:#fff; }
+    .res-unit { font-size:12px; font-weight:600; color:#9ce4df; }
+
     .conv-row {
       display:flex; justify-content:space-between; align-items:center; gap:8px;
-      padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); font-size:13px;
+      padding:9px 0; border-bottom:1px solid rgba(255,255,255,.12); font-size:12.5px;
     }
     .conv-row span { color:#b5d2dd; }
     .conv-row strong { font-weight:600; color:#fff; text-align:right; }
 
+    .rec-strip {
+      margin-top:12px; padding:10px 12px; border-radius:12px;
+      background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.16);
+      font-size:12px; color:#e6f6f5; line-height:1.5;
+    }
+    .rec-strip strong { color:#9ce4df; }
+
     .verdict {
-      margin-top:12px; padding:11px 13px; border-radius:13px;
-      font-size:12px; line-height:1.5; border:1px solid transparent;
+      margin-top:10px; padding:11px 13px; border-radius:13px;
+      font-size:12.5px; font-weight:500; line-height:1.5; border:1px solid transparent;
     }
     .verdict.ok { background:var(--ok-bg); color:var(--ok-ink); border-color:var(--ok-bd); }
     .verdict.bad { background:var(--bad-bg); color:var(--bad-ink); border-color:var(--bad-bd); }
@@ -118,21 +129,21 @@
     .status-txt { font-size:12px; color:#bce9e3; }
 
     /* Form Fields */
-    .field { margin-bottom:14px; }
-    label { display:block; font-size:13px; font-weight:600; color:#29475b; margin-bottom:6px; }
-    .row-2 { display:grid; grid-template-columns:1fr 112px; gap:8px; }
+    .field { margin-bottom:13px; }
+    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .row-input { display:grid; grid-template-columns:1fr 108px; gap:8px; }
+    label { display:block; font-size:12.5px; font-weight:600; color:#29475b; margin-bottom:5px; }
     input,select {
-      width:100%; height:48px; border:1px solid #d4e2ea; border-radius:12px;
-      background:#fff; color:var(--ink); font-size:15px; padding:0 12px;
+      width:100%; height:46px; border:1px solid #d4e2ea; border-radius:12px;
+      background:#fff; color:var(--ink); font-size:14.5px; padding:0 11px;
     }
     select { cursor:pointer; background:#fafcfd; }
-    .hint { margin:5px 0 0; font-size:11px; color:#778b99; }
-    .presets { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
-    .chip {
-      border:1px solid #cfe0e9; background:#f5fafc; color:#27485e;
-      border-radius:999px; padding:6px 11px; font-size:11px; font-weight:600; cursor:pointer;
+    .hint { margin:4px 0 0; font-size:11px; color:#748997; line-height:1.45; }
+
+    .divider {
+      margin:16px 0 14px; padding-top:14px; border-top:1px dashed #d4e2ea;
+      font-size:12px; font-weight:700; color:var(--teal); text-transform:uppercase; letter-spacing:.04em;
     }
-    .chip.active { background:var(--navy); color:#fff; border-color:var(--navy); }
 
     .btn-row { display:grid; grid-template-columns:1fr auto; gap:8px; margin-top:16px; }
     .btn-primary {
@@ -147,10 +158,10 @@
     }
     .err-txt { min-height:18px; margin:8px 0 0; font-size:12px; color:var(--bad-ink); }
 
-    /* Tables & Lists in Guides */
-    .table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:12px; margin:8px 0 12px; }
-    table { width:100%; border-collapse:collapse; font-size:12px; min-width:340px; }
-    th,td { padding:9px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    /* Tables & Guides */
+    .table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:12px; margin:8px 0 14px; }
+    table { width:100%; border-collapse:collapse; font-size:12px; min-width:360px; }
+    th,td { padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
     th { background:#f3f8fb; color:var(--navy); font-weight:700; white-space:nowrap; }
     tr:last-child td { border-bottom:0; }
 
@@ -161,9 +172,10 @@
     .note-box {
       padding:12px 13px; border-radius:12px; background:var(--warn-bg);
       border:1px solid var(--warn-bd); color:var(--warn-ink); font-size:12px; line-height:1.55;
+      margin-top:10px;
     }
     .badge-std {
-      display:inline-block; padding:2px 8px; border-radius:6px; font-size:11px;
+      display:inline-block; padding:3px 9px; border-radius:7px; font-size:11px;
       font-weight:700; background:#e8f4f8; color:var(--blue); margin-bottom:6px;
     }
     .footer-note {
@@ -177,7 +189,7 @@
       <div class="brand">
         <div class="brand-icon"><i data-lucide="gauge"></i></div>
         <div>
-          <p class="eyebrow">MOBILE FIELD TOOL</p>
+          <p class="eyebrow">FIELD INSTRUMENT & VALVE TOOL</p>
           <p class="brand-title">ValveFlow Mobile</p>
         </div>
       </div>
@@ -186,52 +198,57 @@
 
     <nav class="tabs" role="tablist" aria-label="ส่วนหลักของแอป">
       <button class="tab-btn active" role="tab" aria-selected="true" data-tab="calc">
-        <i data-lucide="calculator"></i> คำนวณ/เทียบค่า
+        <i data-lucide="calculator"></i> คำนวณ/เทียบเกณฑ์
       </button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="pressure">
-        <i data-lucide="gauge"></i> แรงดันทดสอบ
+        <i data-lucide="gauge"></i> แรงดัน/ค่าที่กรอก
       </button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="procedure">
         <i data-lucide="clipboard-check"></i> ขั้นตอนทดสอบ
       </button>
     </nav>
 
-    <!-- TAB 1: CALCULATOR & STANDARD CHECK -->
+    <!-- TAB 1: CALCULATOR & STANDARD ALLOWABLE CHECK -->
     <section id="tab-calc" class="panel active" role="tabpanel">
       <div class="card result-card">
         <div class="sec-head">
           <span class="sec-icon"><i data-lucide="droplets"></i></span>
-          <h2>อัตราการรั่วที่คำนวณได้</h2>
+          <h2>ผลการวัด vs เกณฑ์มาตรฐาน</h2>
         </div>
-        <p class="res-sub">Leakage Rate (หน่วยหลัก)</p>
-        <div class="res-main">
-          <strong id="out-main">5</strong>
-          <span id="out-main-unit">mL/min</span>
+
+        <div class="res-grid">
+          <div class="res-box">
+            <p class="res-lbl">อัตรารั่วที่วัดได้ (Measured)</p>
+            <div class="res-val" id="out-meas">5</div>
+            <div class="res-unit" id="out-meas-unit">mL/min</div>
+          </div>
+          <div class="res-box allow">
+            <p class="res-lbl">เกณฑ์สูงสุดที่ยอมรับได้ (Max Allowable)</p>
+            <div class="res-val" id="out-allow">1.0</div>
+            <div class="res-unit" id="out-allow-unit">mL/min</div>
+          </div>
+        </div>
+
+        <div class="conv-row">
+          <span>หน่วยเทียบเท่า (mL/min / L/h)</span>
+          <strong id="out-conv1">5 mL/min • 0.3 L/h</strong>
         </div>
         <div class="conv-row">
-          <span>มิลลิลิตรต่อนาที (mL/min)</span>
-          <strong id="out-mlmin">5 mL/min</strong>
+          <span>ฟองอากาศ / หยดโดยประมาณ</span>
+          <strong id="out-conv2">~100 bubbles/min • ~80 drops/min</strong>
         </div>
-        <div class="conv-row">
-          <span>ลิตรต่อชั่วโมง (L/h)</span>
-          <strong id="out-lh">0.3 L/h</strong>
-        </div>
-        <div class="conv-row">
-          <span>ลูกบาศก์เมตรต่อชั่วโมง (m³/h)</span>
-          <strong id="out-m3h">0.0003 m³/h</strong>
-        </div>
-        <div class="conv-row">
-          <span>ฟองอากาศโดยประมาณ (Air bubbles)</span>
-          <strong id="out-bubbles">~100 bubbles/min</strong>
+
+        <div id="rec-strip" class="rec-strip">
+          <strong>ค่าแนะนำการทดสอบ:</strong> เลือกมาตรฐานและสเปกวาล์วด้านล่างเพื่อดูแรงดันทดสอบและเวลา Hold ขั้นต่ำ
         </div>
 
         <div id="verdict-box" class="verdict info">
-          เลือกมาตรฐานและคลาสเพื่อเทียบค่าอัตรารั่วสูงสุดโดยประมาณ (กรณีไม่ได้เลือก จะแสดงเฉพาะค่าที่คำนวณได้)
+          กำลังคำนวณเกณฑ์มาตรฐาน...
         </div>
 
         <div class="res-actions">
           <button id="btn-copy" class="copy-btn" type="button">
-            <i data-lucide="copy"></i> คัดลอกผลลัพธ์
+            <i data-lucide="copy"></i> คัดลอกผลรายงาน
           </button>
           <span id="copy-status" class="status-txt" role="status" aria-live="polite"></span>
         </div>
@@ -240,54 +257,173 @@
       <div class="card">
         <div class="sec-head">
           <span class="sec-icon"><i data-lucide="sliders-horizontal"></i></span>
-          <h2>กรอกข้อมูลการทดสอบ</h2>
+          <h2>1. สเปกวาล์วและมาตรฐานอ้างอิง</h2>
         </div>
 
         <div class="field">
-          <label for="vol-val">ปริมาตรที่รั่วหรือฟองอากาศ (Leakage volume)</label>
-          <div class="row-2">
-            <input id="vol-val" type="number" min="0" step="any" inputmode="decimal" value="25">
-            <select id="vol-unit" aria-label="หน่วยปริมาตร">
-              <option value="ml">mL</option>
-              <option value="l">L</option>
-              <option value="m3">m³</option>
-              <option value="bubbles">Bubbles (ฟอง)</option>
-            </select>
-          </div>
-          <p class="hint" id="vol-hint">ใช้ 1 mL ≈ 20 bubbles เมื่อแปลงฟองอากาศเป็นปริมาตร (ค่าประมาณภาคสนาม)</p>
-        </div>
-
-        <div class="field">
-          <label for="time-val">ระยะเวลาที่วัด (Test duration)</label>
-          <div class="row-2">
-            <input id="time-val" type="number" min="0.000001" step="any" inputmode="decimal" value="5">
-            <select id="time-unit" aria-label="หน่วยเวลา">
-              <option value="min">นาที (min)</option>
-              <option value="sec">วินาที (sec)</option>
-              <option value="hour">ชั่วโมง (h)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="std-select">เทียบเกณฑ์มาตรฐาน (Optional Reference Check)</label>
+          <label for="std-select">มาตรฐานที่ใช้ทดสอบ (Test Standard)</label>
           <select id="std-select">
-            <option value="none">— ไม่เทียบเกณฑ์มาตรฐาน (คำนวณอย่างเดียว) —</option>
             <option value="fci702">ANSI/FCI 70-2-2006 (Control Valve Seat Leakage)</option>
             <option value="iso5208">ISO 5208 3rd Ed. (Industrial Valve Pressure Tests)</option>
             <option value="api598">API 598 8th Ed. (Valve Inspection & Testing)</option>
           </select>
         </div>
 
-        <div class="field" id="class-field" style="display:none;">
-          <label for="class-select">เลือก Class / Rate / ตัวอย่างเกณฑ์อ้างอิง</label>
-          <select id="class-select"></select>
-          <p class="hint" id="class-note"></p>
+        <div class="grid-2">
+          <div class="field">
+            <label for="dn-select">ขนาดวาล์ว (DN / NPS)</label>
+            <select id="dn-select">
+              <option value="15">DN 15 (1/2")</option>
+              <option value="20">DN 20 (3/4")</option>
+              <option value="25">DN 25 (1")</option>
+              <option value="40">DN 40 (1-1/2")</option>
+              <option value="50" selected>DN 50 (2")</option>
+              <option value="65">DN 65 (2-1/2")</option>
+              <option value="80">DN 80 (3")</option>
+              <option value="100">DN 100 (4")</option>
+              <option value="150">DN 150 (6")</option>
+              <option value="200">DN 200 (8")</option>
+              <option value="250">DN 250 (10")</option>
+              <option value="300">DN 300 (12")</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="fluid-select">ตัวกลางทดสอบ (Test Fluid)</label>
+            <select id="fluid-select">
+              <option value="water">น้ำ (Liquid / Water)</option>
+              <option value="air">อากาศ / ก๊าซ (Air / Gas)</option>
+            </select>
+          </div>
         </div>
+
+        <!-- FCI 70-2 Specific Inputs -->
+        <div id="fci-inputs">
+          <div class="grid-2">
+            <div class="field">
+              <label for="fci-class">Leakage Class (FCI 70-2)</label>
+              <select id="fci-class">
+                <option value="II">Class II (0.5% Rated Cap.)</option>
+                <option value="III">Class III (0.1% Rated Cap.)</option>
+                <option value="IV" selected>Class IV (0.01% Rated Cap.)</option>
+                <option value="V">Class V (5×10⁻⁴ mL/min·in·psi)</option>
+                <option value="VI">Class VI (Bubble Tight / Port)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cv-val">ค่า Cv (หรือ Kvs)</label>
+              <div class="row-input" style="grid-template-columns:1fr 74px;">
+                <input id="cv-val" type="number" min="0.01" step="any" inputmode="decimal" value="40">
+                <select id="cv-unit" aria-label="หน่วย Cv หรือ Kvs">
+                  <option value="cv">Cv</option>
+                  <option value="kvs">Kvs</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="fci-dp">แรงดันตกคร่อมทดสอบ ΔP (bar)</label>
+              <input id="fci-dp" type="number" min="0.1" step="any" inputmode="decimal" value="3.5">
+              <p class="hint">แนะนำ 3.5 bar (50 psi) หรือ Max Service ΔP</p>
+            </div>
+            <div class="field">
+              <label for="port-in">ขนาด Port / Seat Ø (นิ้ว)</label>
+              <input id="port-in" type="number" min="0.25" step="any" inputmode="decimal" value="2">
+              <p class="hint">ใช้คำนวณ Class V และ Class VI</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ISO 5208 Specific Inputs -->
+        <div id="iso-inputs" style="display:none;">
+          <div class="grid-2">
+            <div class="field">
+              <label for="iso-rate">Leakage Rate (ISO 5208)</label>
+              <select id="iso-rate">
+                <option value="A">Rate A (No visible leakage)</option>
+                <option value="AA">Rate AA (0.006 × DN mm³/s)</option>
+                <option value="B">Rate B (0.01 × DN mm³/s)</option>
+                <option value="C">Rate C (0.03 × DN mm³/s)</option>
+                <option value="D" selected>Rate D (0.1 × DN mm³/s)</option>
+                <option value="E">Rate E (0.3 × DN mm³/s)</option>
+                <option value="F">Rate F (1.0 × DN mm³/s)</option>
+                <option value="G">Rate G (2.0 × DN mm³/s)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="iso-pn">Pressure Rating (PN / Class)</label>
+              <select id="iso-pn">
+                <option value="16">PN 16 (~Class 150)</option>
+                <option value="20" selected>Class 150 / PN 20</option>
+                <option value="40">PN 40</option>
+                <option value="50">Class 300 / PN 50</option>
+                <option value="100">Class 600 / PN 100</option>
+              </select>
+            </div>
+          </div>
+          <p class="hint" id="iso-hint">ISO 5208 คำนวณอัตรารั่วสูงสุดจากค่าสัมประสิทธิ์คูณขนาด DN (mm³/s สำหรับน้ำ, และคูณ 30 สำหรับก๊าซ)</p>
+        </div>
+
+        <!-- API 598 Specific Inputs -->
+        <div id="api-inputs" style="display:none;">
+          <div class="grid-2">
+            <div class="field">
+              <label for="api-seat">ชนิดบ่าวาล์ว (Seat Type)</label>
+              <select id="api-seat">
+                <option value="resilient">Resilient / Soft Seat (0 รั่ว)</option>
+                <option value="metal" selected>Metal-Seated (Gate/Globe/Ball)</option>
+                <option value="check">Metal-Seated Check Valve</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="api-class">ASME Pressure Class</label>
+              <select id="api-class">
+                <option value="150" selected>Class 150 (19.6 bar @38°C)</option>
+                <option value="300">Class 300 (51.1 bar @38°C)</option>
+                <option value="600">Class 600 (102.1 bar @38°C)</option>
+                <option value="900">Class 900 (153.2 bar @38°C)</option>
+                <option value="1500">Class 1500 (255.3 bar @38°C)</option>
+              </select>
+            </div>
+          </div>
+          <p class="hint">API 598 8th Ed. Table 6 กำหนดเกณฑ์เป็น Drops/min (ของเหลว) และ Bubbles/min (ก๊าซ) ตามขนาด NPS</p>
+        </div>
+
+        <div class="divider">2. ข้อมูลการรั่วที่วัดได้จริงหน้างาน</div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="vol-val">ปริมาณที่รั่ว (Measured)</label>
+            <div class="row-input">
+              <input id="vol-val" type="number" min="0" step="any" inputmode="decimal" value="5">
+              <select id="vol-unit" aria-label="หน่วยปริมาณที่รั่ว">
+                <option value="ml" selected>mL</option>
+                <option value="l">L</option>
+                <option value="bubbles">Bubbles (ฟอง)</option>
+                <option value="drops">Drops (หยด)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="time-val">เวลาที่จับวัด (Duration)</label>
+            <div class="row-input">
+              <input id="time-val" type="number" min="0.000001" step="any" inputmode="decimal" value="1">
+              <select id="time-unit" aria-label="หน่วยเวลา">
+                <option value="min" selected>นาที</option>
+                <option value="sec">วินาที</option>
+                <option value="hour">ชั่วโมง</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <p class="hint">ค่าแปลงภาคสนาม: 1 mL ≈ 20 bubbles (FCI 70-2) และ 1 mL ≈ 16 drops (API 598)</p>
 
         <div class="btn-row">
           <button id="btn-calc" class="btn-primary" type="button">
-            <i data-lucide="calculator"></i> คำนวณอัตราการรั่ว
+            <i data-lucide="calculator"></i> คำนวณและตรวจผล
           </button>
           <button id="btn-reset" class="btn-sec" type="button">รีเซ็ต</button>
         </div>
@@ -295,90 +431,143 @@
       </div>
     </section>
 
-    <!-- TAB 2: TEST PRESSURE GUIDE -->
+    <!-- TAB 2: PARAMETER & TEST PRESSURE CHEAT SHEET -->
     <section id="tab-pressure" class="panel" role="tabpanel">
       <div class="card">
         <div class="sec-head">
-          <span class="sec-icon"><i data-lucide="gauge"></i></span>
-          <h2>แนวทางการเลือกแรงดันทดสอบ (Test Pressure Guide)</h2>
+          <span class="sec-icon"><i data-lucide="book-open"></i></span>
+          <h2>คู่มือค่าที่ต้องกรอก & แรงดันทดสอบแนะนำ</h2>
         </div>
 
-        <span class="badge-std">ANSI/FCI 70-2-2006 (Control Valves)</span>
-        <p class="hint" style="margin-bottom:8px;">
-          ใช้ตัวกลางและแรงดันตามข้อกำหนดของลูกค้า/ผู้ผลิต โดยทั่วไปทดสอบที่ <strong>ΔP สูงสุดที่ใช้งาน (Maximum Service ΔP)</strong> หรือ <strong>3.0–3.5 bar (45–50 psig)</strong> เมื่อไม่ได้ระบุค่าเฉพาะ และตรวจสอบทิศทางการไหล (Flow direction) ตามลูกศรบนตัววาล์ว
-        </p>
-
-        <span class="badge-std">API 598 (8th Edition) & ISO 5208 (3rd Edition)</span>
+        <span class="badge-std">1. ANSI/FCI 70-2-2006 (Control Valves)</span>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>ประเภทการทดสอบ</th>
-                <th>ตัวกลาง (Fluid)</th>
-                <th>แนวทางแรงดัน / ข้อกำหนดหลัก</th>
+                <th>พารามิเตอร์</th>
+                <th>ค่าแนะนำ / วิธีดูจาก Nameplate</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Shell Test</strong><br>(ตัวเรือนวาล์ว)</td>
-                <td>น้ำ (Water) หรือของเหลวที่กัดกร่อนน้อยกว่า</td>
-                <td>อย่างน้อย <strong>1.5×</strong> ของ 100°F (38°C) allowable working pressure ตาม Rating (ดูตารางในมาตรฐาน)</td>
+                <td><strong>Cv / Kvs</strong></td>
+                <td>ดูจาก Valve Nameplate หรือ Data Sheet (แปลง <code>Cv = 1.156 × Kvs</code>) ใช้คำนวณ Class II, III, IV</td>
               </tr>
               <tr>
-                <td><strong>High-Pressure Closure</strong><br>(บ่าวาล์วแรงดันสูง)</td>
-                <td>น้ำ (Water)</td>
-                <td>อย่างน้อย <strong>1.1×</strong> ของ 100°F (38°C) maximum allowable pressure (หรือตามคำสั่งซื้อ/มาตรฐาน)</td>
+                <td><strong>แรงดันทดสอบ (ΔP)</strong></td>
+                <td>
+                  • <strong>Class II, III, IV, VI:</strong> ใช้ <strong>3.5 bar (50 psig)</strong> หรือ Max Service ΔP (ค่าใดต่ำกว่า)<br>
+                  • <strong>Class V:</strong> ใช้น้ำที่ <strong>Max Service ΔP</strong> ของวาล์ว
+                </td>
               </tr>
               <tr>
-                <td><strong>Low-Pressure Closure</strong><br>(บ่าวาล์วแรงดันต่ำ / อากาศ)</td>
-                <td>อากาศ หรือก๊าซเฉื่อย (Air / Inert gas)</td>
-                <td>โดยทั่วไป <strong>5–7 bar (80–100 psig)</strong> หรือตามที่มาตรฐาน/ผู้ซื้อกำหนด เพื่อตรวจจับรอยรั่วละเอียด</td>
+                <td><strong>Class มาตรฐาน</strong></td>
+                <td>
+                  • <strong>Class IV:</strong> Metal seat ทั่วไป (0.01% of rated capacity)<br>
+                  • <strong>Class V:</strong> High ΔP tight shut-off (น้ำ)<br>
+                  • <strong>Class VI:</strong> Soft seat / Bubble tight (อากาศ/ไนโตรเจน)
+                </td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <div class="note-box">
-          <strong>ข้อควรระวัง:</strong> วาล์วที่ออกแบบเฉพาะแรงดันต่ำ (เช่น Low-pressure / Butterfly / Check บางชนิด) หรือวาล์วที่มีข้อจำกัดเรื่องซีล/แอคชูเอเตอร์ ให้ยึดตาม <strong>Valve Data Sheet / Purchase Order / มาตรฐานฉบับเต็ม</strong> เป็นหลักเสมอ และห้ามเกินแรงดันสูงสุดที่ตัวเรือนรับได้
+        <span class="badge-std">2. ISO 5208 3rd Edition (Industrial Valves)</span>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>รายการ</th>
+                <th>ค่าแนะนำตามมาตรฐาน</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Shell Test</strong></td>
+                <td>น้ำที่ <strong>1.5 × CWP</strong> (Allowable working pressure ที่ 20°C)</td>
+              </tr>
+              <tr>
+                <td><strong>Seat Closure (น้ำ)</strong></td>
+                <td><strong>1.1 × CWP</strong> (ไม่เกินแรงดันปิดสูงสุดที่วาล์วออกแบบไว้)</td>
+              </tr>
+              <tr>
+                <td><strong>Seat Closure (อากาศ)</strong></td>
+                <td><strong>6 bar ± 1 bar (80–100 psig)</strong> สำหรับ Low-pressure gas test</td>
+              </tr>
+              <tr>
+                <td><strong>Rate ที่นิยมใช้</strong></td>
+                <td><strong>Rate A:</strong> Soft-seated / Zero leakage | <strong>Rate B–D:</strong> Metal-seated Gate/Globe/Ball</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <span class="badge-std">3. API 598 8th Edition (Refinery / Process Valves)</span>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>รายการ</th>
+                <th>ค่าแนะนำตามมาตรฐาน</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Shell Test (น้ำ)</strong></td>
+                <td><strong>1.5 × Rating @ 100°F (38°C)</strong> (เช่น Class 150 ≈ 30 bar, Class 300 ≈ 77 bar)</td>
+              </tr>
+              <tr>
+                <td><strong>High-Press Seat (น้ำ)</strong></td>
+                <td><strong>1.1 × Rating @ 100°F (38°C)</strong> (เช่น Class 150 ≈ 22 bar, Class 300 ≈ 56 bar)</td>
+              </tr>
+              <tr>
+                <td><strong>Low-Press Seat (อากาศ)</strong></td>
+                <td><strong>4–7 bar (60–100 psig)</strong> (มาตรฐานนิยมใช้ <strong>5.5–6 bar / 80 psig</strong>)</td>
+              </tr>
+              <tr>
+                <td><strong>เวลาจับวัดขั้นต่ำ</strong></td>
+                <td>DN ≤ 50: <strong>15 วินาที</strong> | DN 65–150: <strong>60 วินาที</strong> | DN 200–300: <strong>120 วินาที</strong></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
 
-    <!-- TAB 3: TEST PROCEDURE GUIDE -->
+    <!-- TAB 3: TEST PROCEDURE -->
     <section id="tab-procedure" class="panel" role="tabpanel">
       <div class="card">
         <div class="sec-head">
           <span class="sec-icon"><i data-lucide="clipboard-check"></i></span>
-          <h2>ขั้นตอนการทดสอบการรั่วภาคสนาม</h2>
+          <h2>ขั้นตอนการทดสอบภาคสนาม (SOP)</h2>
         </div>
 
-        <h3>1. การเตรียมความปลอดภัยและอุปกรณ์</h3>
+        <h3>1. ก่อนเริ่มอัดแรงดัน (Pre-Test Check)</h3>
         <ol class="steps">
-          <li><strong>แยกไลน์และระบายแรงดัน (Isolation & Depressurization):</strong> ปิดวาล์วต้นทาง/ปลายทาง ล็อกแท็ก (LOTO) ระบายของไหลและแรงดันตกค้างให้เป็นศูนย์ก่อนถอดหรือติดตั้งชุดทดสอบ</li>
-          <li><strong>ตรวจสภาพบ่าวาล์วและตัววาล์ว:</strong> ทำความสะอาดสิ่งสกปรก คราบสนิม หรือเศษตะกอนบริเวณ Seat และ Plug/Disc/Ball ตรวจสอบทิศทางการปิด (Close direction) และแรงบิด/แรงกดปิดบ่าวาล์ว (Shut-off ΔP / Actuator thrust) ให้ตรงตามเงื่อนไขจริง</li>
-          <li><strong>เตรียมเกจวัดและภาชนะตวง:</strong> ตรวจสอบ Calibration ของ Pressure Gauge (ช่วงใช้งานควรอยู่กลางสเกล) และเตรียมกระบอกตวงหรือชุดนับฟองอากาศ (Bubble tube/counter)</li>
+          <li><strong>ตรวจสอบความปลอดภัย (LOTO):</strong> ระบายแรงดันในระบบให้เป็น 0 bar แยกวาล์วออกจากกระบวนการ และห้ามทาสีหรือเคลือบสารกันรั่วทับรอยเชื่อม/ตัวเรือนก่อนทดสอบ Shell Test</li>
+          <li><strong>เช็กทิศทางการไหล (Flow Direction):</strong> Control Valve (FCI 70-2) และ Globe/Check Valve ต้องอัดแรงดันเข้าทางด้าน <strong>Inlet (ตามลูกศร)</strong> เท่านั้น</li>
+          <li><strong>ตั้งค่าแรงกดปิดบ่าวาล์ว (Actuator / Torque):</strong> ตรวจสอบ Air Supply ของ Actuator (เช่น 20–60 psi ตามสเปก Positioner/Spring) หรือแรงบิดปิดมือหมุนให้ตรงตามค่าออกแบบ</li>
         </ol>
 
-        <h3>2. ขั้นตอนการเดินแรงดันและจับเวลา</h3>
+        <h3>2. ระหว่างการทดสอบ (Pressurize & Hold)</h3>
         <ol class="steps">
-          <li><strong>ไล่อากาศ (สำหรับทดสอบน้ำ):</strong> เปิดช่องระบายอากาศด้านบนขณะเติมน้ำจนน้ำไหลสม่ำเสมอไม่มีฟองอากาศค้าง แล้วจึงปิดช่องไล่อากาศ</li>
-          <li><strong>เพิ่มแรงดันอย่างค่อยเป็นค่อยไป:</strong> เพิ่มแรงดันถึงระดับทดสอบอย่างช้า ๆ หยุดพักสังเกตความเสถียรและรอยรั่วภายนอก</li>
-          <li><strong>รักษาแรงดันและจับเวลา (Hold & Measure):</strong> รักษาแรงดันให้คงที่ตลอดระยะเวลาที่มาตรฐานกำหนด (เช่น API 598 กำหนดขั้นต่ำตามขนาด DN/NPS) เก็บปริมาตรของไหลที่รั่ว หรือนับจำนวนฟองอากาศต่อช่วงเวลา</li>
-          <li><strong>คำนวณและบันทึกผล:</strong> นำปริมาตรและเวลาที่วัดได้มากรอกในแท็บ <strong>คำนวณ/เทียบค่า</strong> บันทึกแรงดันทดสอบ ตัวกลาง อุณหภูมิ และผลลัพธ์ลงใบตรวจรับ/รายงานซ่อมบำรุง</li>
+          <li><strong>ไล่อากาศออกจากโพรงวาล์ว:</strong> เมื่อใช้น้ำทดสอบ ให้เติมน้ำจนเต็มและไล่อากาศออกทางด้าน Outlet จนฟองอากาศหมดก่อนเริ่มจับเวลา</li>
+          <li><strong>เพิ่มแรงดันและรอเสถียร (Stabilization):</strong> อัดแรงดันถึงค่าทดสอบ รอให้เข็มเกจนิ่งและน้ำส่วนเกินที่ค้างอยู่หลัง Seat หยดออกจนหมดก่อนเริ่มนับ</li>
+          <li><strong>จับเวลาและตวงวัด (Hold & Measure):</strong> ใช้กระบอกตวง (Graduated Cylinder) สำหรับน้ำ หรือต่อสายยางจุ่มปลายลงในน้ำลึกประมาณ <strong>12 mm (1/2 นิ้ว)</strong> ผ่านท่อขนาด OD 6 mm (1/4 นิ้ว) เพื่อนับฟองอากาศตามวิธีของ FCI 70-2 / API 598</li>
         </ol>
 
         <div class="note-box">
-          <strong>หมายเหตุมาตรฐาน:</strong>
-          <br>• <strong>ANSI/FCI 70-2-2006:</strong> แบ่งคลาสการรั่วของ Control Valve เป็น Class I–VI (Class VI อนุญาตเป็นฟองอากาศต่อนาทีตามขนาดพอร์ต)
-          <br>• <strong>ISO 5208 (3rd Ed.):</strong> กำหนด Rate A, B, C, D, E, F, G (Rate A = ไม่พบรอยรั่วที่มองเห็นได้ตามเกณฑ์ทดสอบ)
-          <br>• <strong>API 598 (8th Ed.):</strong> กำหนดอัตราหยด/ฟองสูงสุดตามขนาดวาล์วและตัวกลาง (ของเหลว = drops/min, ก๊าซ = bubbles/min) และเวลา hold ขั้นต่ำ
+          <strong>สูตรคำนวณอ้างอิงในแอป:</strong>
+          <br>• <strong>FCI 70-2 Class II/III/IV (น้ำ):</strong> <code>Q_max (mL/min) ≈ %Class × Cv × √(ΔP_psi) × 31.6</code> (และอากาศใช้ <code>SCFH = %Class × 11.8 × Cv × (P1_psia)</code>)
+          <br>• <strong>FCI 70-2 Class V (น้ำ):</strong> <code>Q_max (mL/min) = 0.0005 × Port_inch × ΔP_psi</code>
+          <br>• <strong>ISO 5208 (3rd Ed.):</strong> คูณค่า DN กับ Factor ประจำ Rate (เช่น Rate D น้ำ = <code>0.1 × DN mm³/s</code>, อากาศ = <code>3.0 × DN mm³/s</code>)
         </div>
       </div>
     </section>
 
     <p class="footer-note">
-      ValveFlow Mobile • อ้างอิงแนวทาง ANSI/FCI 70-2-2006, ISO 5208 (3rd Ed.) และ API 598 (8th Ed.)<br>
-      ค่าเกณฑ์อ้างอิงในแอปใช้สำหรับช่วยตรวจสอบเบื้องต้น กรุณาเทียบตารางเต็มในเล่มมาตรฐานและสเปกวาล์วจริง
+      ValveFlow Mobile Pro • คำนวณเกณฑ์อ้างอิง ANSI/FCI 70-2-2006, ISO 5208 (3rd Ed.) และ API 598 (8th Ed.)<br>
+      ใช้ประกอบการตรวจสอบภาคสนาม กรุณายืนยันผลสุดท้ายกับ Data Sheet และมาตรฐานฉบับเต็ม
     </p>
   </div>
 
@@ -400,177 +589,282 @@
       });
     });
 
-    // Reference check options (illustrative field reference limits in mL/min)
-    const stdData = {
-      fci702: {
-        note: 'หมายเหตุ: FCI 70-2 Class II–IV อิงกับ Cv / Rated travel และ Class VI ขึ้นกับขนาด Port (ค่าด้านล่างเป็นตัวอย่างเกณฑ์อ้างอิงเบื้องต้น)',
-        options: [
-          { label: 'Class II (0.5% of rated full-open Cv — ตัวอย่าง ~50 mL/min)', maxMlMin: 50 },
-          { label: 'Class III (0.1% of rated full-open Cv — ตัวอย่าง ~10 mL/min)', maxMlMin: 10 },
-          { label: 'Class IV (0.01% of rated full-open Cv — ตัวอย่าง ~1 mL/min)', maxMlMin: 1 },
-          { label: 'Class VI (Bubble tight — ตัวอย่าง ~0.15 mL/min)', maxMlMin: 0.15 }
-        ]
-      },
-      iso5208: {
-        note: 'หมายเหตุ: ISO 5208 3rd Ed. Rate A = No visible leakage; Rate B–G ขึ้นกับ DN และชนิดตัวกลาง (Liquid/Gas)',
-        options: [
-          { label: 'Rate A (No visible leakage — 0 mL/min)', maxMlMin: 0 },
-          { label: 'Rate B / C (Low leakage — ตัวอย่าง ~0.5 mL/min)', maxMlMin: 0.5 },
-          { label: 'Rate D (Standard industrial — ตัวอย่าง ~5 mL/min)', maxMlMin: 5 },
-          { label: 'Rate E / F (Higher allowance — ตัวอย่าง ~25 mL/min)', maxMlMin: 25 }
-        ]
-      },
-      api598: {
-        note: 'หมายเหตุ: API 598 8th Ed. แยกเกณฑ์ตามขนาด NPS/DN และตัวกลาง (Liquid drops/min หรือ Gas bubbles/min)',
-        options: [
-          { label: 'Liquid Seat (0 drops/min — 0 mL/min)', maxMlMin: 0 },
-          { label: 'Gas Seat (0 bubbles/min — 0 mL/min)', maxMlMin: 0 },
-          { label: 'Reference cap (ตัวอย่างเพดานอ้างอิง 2 mL/min)', maxMlMin: 2 }
-        ]
-      }
-    };
+    // Elements
+    const stdSelect = document.getElementById('std-select');
+    const dnSelect = document.getElementById('dn-select');
+    const fluidSelect = document.getElementById('fluid-select');
+
+    const fciInputs = document.getElementById('fci-inputs');
+    const fciClass = document.getElementById('fci-class');
+    const cvVal = document.getElementById('cv-val');
+    const cvUnit = document.getElementById('cv-unit');
+    const fciDp = document.getElementById('fci-dp');
+    const portIn = document.getElementById('port-in');
+
+    const isoInputs = document.getElementById('iso-inputs');
+    const isoRate = document.getElementById('iso-rate');
+    const isoPn = document.getElementById('iso-pn');
+
+    const apiInputs = document.getElementById('api-inputs');
+    const apiSeat = document.getElementById('api-seat');
+    const apiClass = document.getElementById('api-class');
 
     const volVal = document.getElementById('vol-val');
     const volUnit = document.getElementById('vol-unit');
     const timeVal = document.getElementById('time-val');
     const timeUnit = document.getElementById('time-unit');
-    const stdSelect = document.getElementById('std-select');
-    const classField = document.getElementById('class-field');
-    const classSelect = document.getElementById('class-select');
-    const classNote = document.getElementById('class-note');
+
     const errMsg = document.getElementById('err-msg');
     const copyStatus = document.getElementById('copy-status');
-    const verdictBox = document.getElementById('verdict-box');
-
-    let lastSummary = null;
+    let reportText = '';
 
     function fmt(n) {
       if (!Number.isFinite(n)) return '—';
       if (n === 0) return '0';
-      return new Intl.NumberFormat('en-US', { maximumSignificantDigits: 6, maximumFractionDigits: 8 }).format(n);
+      if (n < 0.001) return n.toExponential(2);
+      return new Intl.NumberFormat('en-US', { maximumSignificantDigits: 5, maximumFractionDigits: 6 }).format(n);
     }
 
-    function populateClasses() {
-      const std = stdSelect.value;
-      if (std === 'none') {
-        classField.style.display = 'none';
-        classSelect.innerHTML = '';
-        classNote.textContent = '';
-        return;
+    // FCI 70-2 Class VI Table (Port diameter in inches -> max bubbles/min & mL/min)
+    function getFciClassVIBubbles(portInch) {
+      const table = [
+        [1, 1], [1.5, 2], [2, 3], [2.5, 4], [3, 6],
+        [4, 11], [6, 27], [8, 45], [10, 63], [12, 81]
+      ];
+      for (const [p, b] of table) {
+        if (portInch <= p) return b;
       }
-      classField.style.display = 'block';
-      const info = stdData[std];
-      classNote.textContent = info.note;
-      classSelect.innerHTML = info.options
-        .map((opt, idx) => `<option value="${idx}">${opt.label}</option>`)
-        .join('');
+      return Math.round(portInch * 7);
     }
 
-    function calc() {
+    // API 598 Table 6 (Metal-seated Gate/Globe/Ball: DN -> {liqDrops, gasBubbles})
+    function getApi598Allowable(dn, seatType, fluid) {
+      if (seatType === 'resilient') return { val: 0, unit: fluid === 'water' ? 'drops/min' : 'bubbles/min', mlMin: 0 };
+      if (seatType === 'check') {
+        // Check valve liquid: 3 cc/min per inch NPS; gas: 1.5 scfh per inch NPS (~708 mL/min per inch)
+        const nps = dn / 25;
+        if (fluid === 'water') {
+          const ml = 3 * nps;
+          return { val: ml, unit: 'mL/min', mlMin: ml };
+        } else {
+          const ml = 708 * nps;
+          return { val: ml, unit: 'mL/min', mlMin: ml };
+        }
+      }
+      // Metal-seated Gate/Globe/Ball (API 598 8th Ed. Table 6)
+      let drops = 0, bubbles = 0;
+      if (dn <= 50) { drops = 0; bubbles = 0; }
+      else if (dn <= 150) { drops = 12; bubbles = 24; }
+      else if (dn <= 300) { drops = 20; bubbles = 40; }
+      else { drops = 28; bubbles = 56; }
+
+      if (fluid === 'water') {
+        return { val: drops, unit: 'drops/min', mlMin: drops / 16 };
+      } else {
+        return { val: bubbles, unit: 'bubbles/min', mlMin: bubbles / 20 };
+      }
+    }
+
+    // Hold duration by DN (API 598 / ISO 5208 typical seat test hold)
+    function getHoldSeconds(dn) {
+      if (dn <= 50) return 15;
+      if (dn <= 150) return 60;
+      if (dn <= 300) return 120;
+      return 300;
+    }
+
+    function toggleStdSections() {
+      const std = stdSelect.value;
+      fciInputs.style.display = std === 'fci702' ? 'block' : 'none';
+      isoInputs.style.display = std === 'iso5208' ? 'block' : 'none';
+      apiInputs.style.display = std === 'api598' ? 'block' : 'none';
+
+      // Auto-sync port size roughly with DN when switching
+      const dn = Number(dnSelect.value);
+      portIn.value = fmt(dn / 25);
+    }
+
+    function calculate() {
       copyStatus.textContent = '';
+      const std = stdSelect.value;
+      const dn = Number(dnSelect.value);
+      const fluid = fluidSelect.value;
+
       const v = Number(volVal.value);
       const t = Number(timeVal.value);
 
       if (volVal.value.trim() === '' || timeVal.value.trim() === '' || !Number.isFinite(v) || !Number.isFinite(t) || v < 0 || t <= 0) {
-        errMsg.textContent = 'กรุณากรอกปริมาตร >= 0 และระยะเวลา > 0';
-        lastSummary = null;
-        document.getElementById('out-main').textContent = '—';
-        document.getElementById('out-mlmin').textContent = '— mL/min';
-        document.getElementById('out-lh').textContent = '— L/h';
-        document.getElementById('out-m3h').textContent = '— m³/h';
-        document.getElementById('out-bubbles').textContent = '—';
-        verdictBox.className = 'verdict info';
-        verdictBox.textContent = 'กรอกข้อมูลให้ถูกต้องเพื่อคำนวณและเทียบค่า';
+        errMsg.textContent = 'กรุณากรอกปริมาณที่รั่ว >= 0 และเวลา > 0';
         return;
       }
-
       errMsg.textContent = '';
-      // 1 bubble ≈ 0.05 mL (20 bubbles/mL) for quick field estimate
-      const mlFactor = { ml: 1, l: 1000, m3: 1000000, bubbles: 0.05 }[volUnit.value];
+
+      // Convert measured leak to mL/min
+      // 1 mL ≈ 20 bubbles (FCI 70-2), 1 mL ≈ 16 drops (API 598)
+      const mlFactor = { ml: 1, l: 1000, bubbles: 1 / 20, drops: 1 / 16 }[volUnit.value];
       const minFactor = { sec: 1 / 60, min: 1, hour: 60 }[timeUnit.value];
 
-      const totalMl = v * mlFactor;
-      const totalMin = t * minFactor;
-      const mlPerMin = totalMl / totalMin;
-      const lPerHour = mlPerMin * 0.06;
-      const m3PerHour = mlPerMin * 0.00006;
-      const bubblesPerMin = mlPerMin * 20;
+      const measMlMin = (v * mlFactor) / (t * minFactor);
+      const measLh = measMlMin * 0.06;
+      const measBubblesMin = measMlMin * 20;
+      const measDropsMin = measMlMin * 16;
 
-      document.getElementById('out-main').textContent = fmt(mlPerMin);
-      document.getElementById('out-main-unit').textContent = 'mL/min';
-      document.getElementById('out-mlmin').textContent = `${fmt(mlPerMin)} mL/min`;
-      document.getElementById('out-lh').textContent = `${fmt(lPerHour)} L/h`;
-      document.getElementById('out-m3h').textContent = `${fmt(m3PerHour)} m³/h`;
-      document.getElementById('out-bubbles').textContent = `~${fmt(bubblesPerMin)} bubbles/min`;
+      let allowMlMin = 0;
+      let allowDisplayVal = '0';
+      let allowDisplayUnit = 'mL/min';
+      let recGuide = '';
 
-      const std = stdSelect.value;
-      let verdictText = 'คำนวณอัตราการรั่วเชิงปริมาตรเรียบร้อย สามารถเลือกมาตรฐานด้านล่างเพื่อเทียบเกณฑ์เบื้องต้น';
-      let verdictClass = 'verdict info';
+      if (std === 'fci702') {
+        const cls = fciClass.value;
+        const rawCv = Math.max(0.01, Number(cvVal.value) || 40);
+        const cv = cvUnit.value === 'kvs' ? rawCv * 1.156 : rawCv;
+        const dpBar = Math.max(0.1, Number(fciDp.value) || 3.5);
+        const dpPsi = dpBar * 14.5038;
+        const port = Math.max(0.25, Number(portIn.value) || (dn / 25));
 
-      if (std !== 'none') {
-        const opt = stdData[std].options[Number(classSelect.value) || 0];
-        if (mlPerMin <= opt.maxMlMin) {
-          verdictClass = 'verdict ok';
-          verdictText = `อยู่ในเกณฑ์อ้างอิงเบื้องต้น (${fmt(mlPerMin)} <= ${fmt(opt.maxMlMin)} mL/min) — ตรวจยืนยันกับขนาดวาล์วและเงื่อนไขจริงอีกครั้ง`;
+        if (cls === 'II' || cls === 'III' || cls === 'IV') {
+          const pct = { II: 0.005, III: 0.001, IV: 0.0001 }[cls];
+          if (fluid === 'water') {
+            // Q_gpm = Cv * sqrt(dP_psi), 1 gpm = 3785.41 mL/min -> 3785.41 * pct * Cv * sqrt(dP)
+            allowMlMin = 3785.41 * pct * cv * Math.sqrt(dpPsi);
+            allowDisplayVal = fmt(allowMlMin);
+            allowDisplayUnit = 'mL/min';
+          } else {
+            // Air/Gas FCI 70-2: Q_scfh ≈ 11.8 * Cv * P1_psia (choked/subcritical approx for ΔP <= 50 psi)
+            const p1Psia = dpPsi + 14.7;
+            const scfh = pct * 11.8 * cv * p1Psia;
+            allowMlMin = scfh * 471.947; // 1 SCFH = 471.947 mL/min
+            allowDisplayVal = fmt(allowMlMin);
+            allowDisplayUnit = 'mL/min (Std Air)';
+          }
+          recGuide = `<strong>ค่าแนะนำ FCI 70-2 (Class ${cls}):</strong> อัดแรงดันทดสอบ ΔP = <strong>${fmt(dpBar)} bar (${fmt(dpPsi)} psi)</strong> ด้วย${fluid === 'water' ? 'น้ำสะอาด' : 'อากาศ/ไนโตรเจน'} จับเวลาอย่างน้อย <strong>1–3 นาที</strong> หลังแรงดันนิ่ง`;
+        } else if (cls === 'V') {
+          // Class V: 0.0005 mL/min per inch port diameter per psi dP (Water)
+          allowMlMin = 0.0005 * port * dpPsi;
+          allowDisplayVal = fmt(allowMlMin);
+          allowDisplayUnit = 'mL/min (Water)';
+          recGuide = `<strong>ค่าแนะนำ FCI 70-2 (Class V):</strong> ทดสอบด้วย<strong>น้ำ</strong>ที่ <strong>Max Service ΔP (${fmt(dpBar)} bar / ${fmt(dpPsi)} psi)</strong> ห้ามใช้อากาศแทนสำหรับ Class V`;
         } else {
-          verdictClass = 'verdict bad';
-          verdictText = `เกินเกณฑ์อ้างอิงเบื้องต้น (${fmt(mlPerMin)} > ${fmt(opt.maxMlMin)} mL/min) — ควรตรวจสอบหน้าสัมผัส Seat/Seal และแรงปิด`;
+          // Class VI: Bubble tight by port diameter
+          const maxBubbles = getFciClassVIBubbles(port);
+          allowMlMin = maxBubbles / 20;
+          allowDisplayVal = `${maxBubbles}`;
+          allowDisplayUnit = `bubbles/min (~${fmt(allowMlMin)} mL/min)`;
+          recGuide = `<strong>ค่าแนะนำ FCI 70-2 (Class VI):</strong> ทดสอบด้วย<strong>อากาศ/ไนโตรเจน</strong>ที่ <strong>3.5 bar (50 psig)</strong> หรือ Max Service ΔP นับฟองผ่านท่อ OD 6 mm จุ่มน้ำลึก 12 mm`;
         }
+      } else if (std === 'iso5208') {
+        const rate = isoRate.value;
+        const pn = Number(isoPn.value);
+        // ISO 5208 3rd Ed. factors (mm³/s per DN for liquid; gas = 30 × liquid)
+        const liqFactor = { A: 0, AA: 0.006, B: 0.01, C: 0.03, D: 0.1, E: 0.3, F: 1.0, G: 2.0 }[rate];
+        const mm3s = liqFactor * dn * (fluid === 'air' ? 30 : 1);
+        allowMlMin = (mm3s * 60) / 1000; // 1000 mm³ = 1 mL
+        allowDisplayVal = fmt(allowMlMin);
+        allowDisplayUnit = rate === 'A' ? 'mL/min (No visible leak)' : 'mL/min';
+
+        const seatPress = fluid === 'water' ? `${fmt(pn * 1.1)} bar (1.1×PN)` : '6 bar (80–100 psig)';
+        const holdSec = getHoldSeconds(dn);
+        recGuide = `<strong>ค่าแนะนำ ISO 5208 (Rate ${rate}, DN ${dn}):</strong> แรงดันปิดบ่า = <strong>${seatPress}</strong> | Shell Test = <strong>${fmt(pn * 1.5)} bar</strong> | เวลา Hold ขั้นต่ำ = <strong>${holdSec} วินาที</strong>`;
+      } else {
+        // API 598 8th Ed.
+        const seat = apiSeat.value;
+        const cls = Number(apiClass.value);
+        const cwpBar = { 150: 19.6, 300: 51.1, 600: 102.1, 900: 153.2, 1500: 255.3 }[cls];
+        const apiRes = getApi598Allowable(dn, seat, fluid);
+        allowMlMin = apiRes.mlMin;
+        allowDisplayVal = fmt(apiRes.val);
+        allowDisplayUnit = apiRes.unit;
+
+        const seatPress = fluid === 'water' ? `${fmt(cwpBar * 1.1)} bar (1.1×CWP)` : '5.5–6.0 bar (80–100 psig)';
+        const holdSec = getHoldSeconds(dn);
+        recGuide = `<strong>ค่าแนะนำ API 598 (Class ${cls}, DN ${dn}):</strong> Seat Test = <strong>${seatPress}</strong> | Shell Test = <strong>${fmt(cwpBar * 1.5)} bar</strong> | เวลา Hold ขั้นต่ำ = <strong>${holdSec} วินาที</strong>`;
       }
 
-      verdictBox.className = verdictClass;
-      verdictBox.textContent = verdictText;
+      // Update UI
+      document.getElementById('out-meas').textContent = fmt(measMlMin);
+      document.getElementById('out-meas-unit').textContent = 'mL/min';
+      document.getElementById('out-allow').textContent = allowDisplayVal;
+      document.getElementById('out-allow-unit').textContent = allowDisplayUnit;
 
-      lastSummary = `${fmt(mlPerMin)} mL/min | ${fmt(lPerHour)} L/h | ${fmt(m3PerHour)} m³/h | ~${fmt(bubblesPerMin)} bubbles/min`;
+      document.getElementById('out-conv1').textContent = `${fmt(measMlMin)} mL/min • ${fmt(measLh)} L/h`;
+      document.getElementById('out-conv2').textContent = `~${fmt(measBubblesMin)} bubbles/min • ~${fmt(measDropsMin)} drops/min`;
+      document.getElementById('rec-strip').innerHTML = recGuide;
+
+      const verdictBox = document.getElementById('verdict-box');
+      const pass = measMlMin <= allowMlMin + 1e-9;
+      if (pass) {
+        verdictBox.className = 'verdict ok';
+        verdictBox.textContent = `PASS (ผ่านเกณฑ์): อัตรารั่วที่วัดได้ ${fmt(measMlMin)} mL/min ไม่เกินเกณฑ์สูงสุด ${fmt(allowMlMin)} mL/min`;
+      } else {
+        verdictBox.className = 'verdict bad';
+        verdictBox.textContent = `FAIL (เกินเกณฑ์): อัตรารั่วที่วัดได้ ${fmt(measMlMin)} mL/min สูงกว่าเกณฑ์ ${fmt(allowMlMin)} mL/min — ควรตรวจสอบ Seat/Plug หรือแรงกดปิด`;
+      }
+
+      reportText = [
+        `Valve Leakage Test (${stdSelect.options[stdSelect.selectedIndex].text})`,
+        `Size: DN ${dn} | Fluid: ${fluid === 'water' ? 'Water' : 'Air/Gas'}`,
+        `Measured: ${fmt(measMlMin)} mL/min (${fmt(measLh)} L/h)`,
+        `Max Allowable: ${allowDisplayVal} ${allowDisplayUnit}`,
+        `Result: ${pass ? 'PASS' : 'FAIL'}`
+      ].join('\n');
     }
 
-    [volVal, volUnit, timeVal, timeUnit, classSelect].forEach(el => {
-      el.addEventListener('input', calc);
-      el.addEventListener('change', calc);
-    });
-
+    // Event bindings
     stdSelect.addEventListener('change', () => {
-      populateClasses();
-      calc();
+      toggleStdSections();
+      calculate();
+    });
+    dnSelect.addEventListener('change', () => {
+      portIn.value = fmt(Number(dnSelect.value) / 25);
+      calculate();
     });
 
-    document.getElementById('btn-calc').addEventListener('click', calc);
+    [fluidSelect, fciClass, cvVal, cvUnit, fciDp, portIn, isoRate, isoPn, apiSeat, apiClass, volVal, volUnit, timeVal, timeUnit]
+      .forEach(el => {
+        el.addEventListener('input', calculate);
+        el.addEventListener('change', calculate);
+      });
+
+    document.getElementById('btn-calc').addEventListener('click', calculate);
     document.getElementById('btn-reset').addEventListener('click', () => {
-      volVal.value = '25';
+      stdSelect.value = 'fci702';
+      dnSelect.value = '50';
+      fluidSelect.value = 'water';
+      fciClass.value = 'IV';
+      cvVal.value = '40';
+      cvUnit.value = 'cv';
+      fciDp.value = '3.5';
+      portIn.value = '2';
+      volVal.value = '5';
       volUnit.value = 'ml';
-      timeVal.value = '5';
+      timeVal.value = '1';
       timeUnit.value = 'min';
-      stdSelect.value = 'none';
-      populateClasses();
-      calc();
+      toggleStdSections();
+      calculate();
     });
 
     document.getElementById('btn-copy').addEventListener('click', () => {
-      if (!lastSummary) {
-        copyStatus.textContent = 'กรอกข้อมูลให้ถูกต้องก่อนคัดลอก';
-        return;
-      }
-      const text = 'Valve Leakage Rate: ' + lastSummary;
+      if (!reportText) return;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(
-          () => { copyStatus.textContent = 'คัดลอกผลลัพธ์แล้ว'; },
+        navigator.clipboard.writeText(reportText).then(
+          () => { copyStatus.textContent = 'คัดลอกรายงานผลแล้ว'; },
           () => { copyStatus.textContent = 'ไม่สามารถคัดลอกอัตโนมัติได้'; }
         );
       } else {
         const ta = document.createElement('textarea');
-        ta.value = text;
+        ta.value = reportText;
         ta.style.position = 'fixed';
         ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.select();
-        const ok = document.execCommand('copy');
+        document.execCommand('copy');
         ta.remove();
-        copyStatus.textContent = ok ? 'คัดลอกผลลัพธ์แล้ว' : 'ไม่สามารถคัดลอกอัตโนมัติได้';
+        copyStatus.textContent = 'คัดลอกรายงานผลแล้ว';
       }
     });
 
-    populateClasses();
-    calc();
+    toggleStdSections();
+    calculate();
   </script>
 </body>
 </html>
