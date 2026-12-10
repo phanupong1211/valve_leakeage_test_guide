@@ -558,8 +558,8 @@
 
         <div class="note-box">
           <strong>สูตรคำนวณอ้างอิงในแอป:</strong>
-          <br>• <strong>FCI 70-2 Class II/III/IV (น้ำ):</strong> <code>Q_max (mL/min) ≈ %Class × Cv × √(ΔP_psi) × 31.6</code> (และอากาศใช้ <code>SCFH = %Class × 11.8 × Cv × (P1_psia)</code>)
-          <br>• <strong>FCI 70-2 Class V (น้ำ):</strong> <code>Q_max (mL/min) = 0.0005 × Port_inch × ΔP_psi</code>
+          <br>• <strong>FCI 70-2 Class II/III/IV (น้ำ):</strong> <code>Q_max (mL/min) ≈ %Class × Cv × √(ΔP_psi) × 3785.41</code>
+          <br>• <strong>FCI 70-2 Class II/III/IV (อากาศ):</strong> คำนวณจาก Rated Air Capacity (SCFH) × %Class แปลงเป็น <code>mL/min</code> (<code>1 SCFH ≈ 471.95 mL/min</code>)
           <br>• <strong>ISO 5208 (3rd Ed.):</strong> คูณค่า DN กับ Factor ประจำ Rate (เช่น Rate D น้ำ = <code>0.1 × DN mm³/s</code>, อากาศ = <code>3.0 × DN mm³/s</code>)
         </div>
       </div>
@@ -622,10 +622,10 @@
       if (!Number.isFinite(n)) return '—';
       if (n === 0) return '0';
       if (n < 0.001) return n.toExponential(2);
-      return new Intl.NumberFormat('en-US', { maximumSignificantDigits: 5, maximumFractionDigits: 6 }).format(n);
+      return new Intl.NumberFormat('en-US', { maximumSignificantDigits: 6, maximumFractionDigits: 4 }).format(n);
     }
 
-    // FCI 70-2 Class VI Table (Port diameter in inches -> max bubbles/min & mL/min)
+    // FCI 70-2 Class VI Table (Port diameter in inches -> max bubbles/min)
     function getFciClassVIBubbles(portInch) {
       const table = [
         [1, 1], [1.5, 2], [2, 3], [2.5, 4], [3, 6],
@@ -641,7 +641,6 @@
     function getApi598Allowable(dn, seatType, fluid) {
       if (seatType === 'resilient') return { val: 0, unit: fluid === 'water' ? 'drops/min' : 'bubbles/min', mlMin: 0 };
       if (seatType === 'check') {
-        // Check valve liquid: 3 cc/min per inch NPS; gas: 1.5 scfh per inch NPS (~708 mL/min per inch)
         const nps = dn / 25;
         if (fluid === 'water') {
           const ml = 3 * nps;
@@ -651,7 +650,6 @@
           return { val: ml, unit: 'mL/min', mlMin: ml };
         }
       }
-      // Metal-seated Gate/Globe/Ball (API 598 8th Ed. Table 6)
       let drops = 0, bubbles = 0;
       if (dn <= 50) { drops = 0; bubbles = 0; }
       else if (dn <= 150) { drops = 12; bubbles = 24; }
@@ -665,7 +663,6 @@
       }
     }
 
-    // Hold duration by DN (API 598 / ISO 5208 typical seat test hold)
     function getHoldSeconds(dn) {
       if (dn <= 50) return 15;
       if (dn <= 150) return 60;
@@ -679,7 +676,6 @@
       isoInputs.style.display = std === 'iso5208' ? 'block' : 'none';
       apiInputs.style.display = std === 'api598' ? 'block' : 'none';
 
-      // Auto-sync port size roughly with DN when switching
       const dn = Number(dnSelect.value);
       portIn.value = fmt(dn / 25);
     }
@@ -699,8 +695,6 @@
       }
       errMsg.textContent = '';
 
-      // Convert measured leak to mL/min
-      // 1 mL ≈ 20 bubbles (FCI 70-2), 1 mL ≈ 16 drops (API 598)
       const mlFactor = { ml: 1, l: 1000, bubbles: 1 / 20, drops: 1 / 16 }[volUnit.value];
       const minFactor = { sec: 1 / 60, min: 1, hour: 60 }[timeUnit.value];
 
@@ -715,50 +709,46 @@
       let recGuide = '';
 
       if (std === 'fci702') {
-  const cls = fciClass.value;
-  const rawCv = Math.max(0.01, Number(cvVal.value) || 40);
-  const cv = cvUnit.value === 'kvs' ? rawCv * 1.156 : rawCv;
-  const dpBar = Math.max(0.1, Number(fciDp.value) || 3.5);
-  const dpPsi = dpBar * 14.50377;
-  const port = Math.max(0.25, Number(portIn.value) || (dn / 25));
+        const cls = fciClass.value;
+        const rawCv = Math.max(0.01, Number(cvVal.value) || 40);
+        const cv = cvUnit.value === 'kvs' ? rawCv * 1.156 : rawCv;
+        const dpBar = Math.max(0.1, Number(fciDp.value) || 3.5);
+        const dpPsi = dpBar * 14.50377;
+        const port = Math.max(0.25, Number(portIn.value) || (dn / 25));
 
-  if (cls === 'II' || cls === 'III' || cls === 'IV') {
-    const pct = { II: 0.005, III: 0.001, IV: 0.0001 }[cls];
-    if (fluid === 'water') {
-      allowMlMin = 3785.4118 * pct * cv * Math.sqrt(dpPsi);
-      allowDisplayVal = fmt(allowMlMin);
-      allowDisplayUnit = 'mL/min';
-    } else {
-      // ANSI/FCI 70-2 Air leakage (SCFH -> mL/min at standard conditions)
-      // At Kvs=100 (Cv≈115.6), dP=3.5 bar (50.76 psi), P1≈65.46 psia -> ~12,505 mL/min for Class IV
-      const p1Psia = dpPsi + 14.696;
-      const scfh = pct * (1360 * 0.017) * cv * Math.sqrt(Math.max(0, dpPsi * p1Psia)) / 10;
-      allowMlMin = scfh * 471.9474;
-      allowDisplayVal = fmt(allowMlMin);
-      allowDisplayUnit = 'mL/min (Std Air)';
-    }
-    recGuide = `<strong>ค่าแนะนำ FCI 70-2 (Class ${cls}):</strong> อัดแรงดันทดสอบ ΔP = <strong>${fmt(dpBar)} bar (${fmt(dpPsi)} psi)</strong> ด้วย${fluid === 'water' ? 'น้ำสะอาด' : 'อากาศ/ไนโตรเจน'} จับเวลาอย่างน้อย <strong>1–3 นาที</strong> หลังแรงดันนิ่ง`;
-  } else if (cls === 'V') {
-    allowMlMin = 0.0005 * port * dpPsi;
-    allowDisplayVal = fmt(allowMlMin);
-    allowDisplayUnit = 'mL/min (Water)';
-    recGuide = `<strong>ค่าแนะนำ FCI 70-2 (Class V):</strong> ทดสอบด้วย<strong>น้ำ</strong>ที่ <strong>Max Service ΔP (${fmt(dpBar)} bar / ${fmt(dpPsi)} psi)</strong> ห้ามใช้อากาศแทนสำหรับ Class V`;
-  } else {
-    const maxBubbles = getFciClassVIBubbles(port);
-    allowMlMin = maxBubbles / 20;
-    allowDisplayVal = `${maxBubbles}`;
-    allowDisplayUnit = `bubbles/min (~${fmt(allowMlMin)} mL/min)`;
-    recGuide = `<strong>ค่าแนะนำ FCI 70-2 (Class VI):</strong> ทดสอบด้วย<strong>อากาศ/ไนโตรเจน</strong>ที่ <strong>3.5 bar (50 psig)</strong> หรือ Max Service ΔP นับฟองผ่านท่อ OD 6 mm จุ่มน้ำลึก 12 mm`;
-  }
-}
-
+        if (cls === 'II' || cls === 'III' || cls === 'IV') {
+          const pct = { II: 0.005, III: 0.001, IV: 0.0001 }[cls];
+          if (fluid === 'water') {
+            allowMlMin = 3785.4118 * pct * cv * Math.sqrt(dpPsi);
+            allowDisplayVal = fmt(allowMlMin);
+            allowDisplayUnit = 'mL/min';
+          } else {
+            // ANSI/FCI 70-2 Air leakage (SCFH -> mL/min at standard conditions)
+            const p1Psia = dpPsi + 14.696;
+            const scfh = pct * (1360 * 0.017) * cv * Math.sqrt(Math.max(0, dpPsi * p1Psia)) / 10;
+            allowMlMin = scfh * 471.9474;
+            allowDisplayVal = fmt(allowMlMin);
+            allowDisplayUnit = 'mL/min (Std Air)';
+          }
+          recGuide = `<strong>ค่าแนะนำ FCI 70-2 (Class ${cls}):</strong> อัดแรงดันทดสอบ ΔP = <strong>${fmt(dpBar)} bar (${fmt(dpPsi)} psi)</strong> ด้วย${fluid === 'water' ? 'น้ำสะอาด' : 'อากาศ/ไนโตรเจน'} จับเวลาอย่างน้อย <strong>1–3 นาที</strong> หลังแรงดันนิ่ง`;
+        } else if (cls === 'V') {
+          allowMlMin = 0.0005 * port * dpPsi;
+          allowDisplayVal = fmt(allowMlMin);
+          allowDisplayUnit = 'mL/min (Water)';
+          recGuide = `<strong>ค่าแนะนำ FCI 70-2 (Class V):</strong> ทดสอบด้วย<strong>น้ำ</strong>ที่ <strong>Max Service ΔP (${fmt(dpBar)} bar / ${fmt(dpPsi)} psi)</strong> ห้ามใช้อากาศแทนสำหรับ Class V`;
+        } else {
+          const maxBubbles = getFciClassVIBubbles(port);
+          allowMlMin = maxBubbles / 20;
+          allowDisplayVal = `${maxBubbles}`;
+          allowDisplayUnit = `bubbles/min (~${fmt(allowMlMin)} mL/min)`;
+          recGuide = `<strong>ค่าแนะนำ FCI 70-2 (Class VI):</strong> ทดสอบด้วย<strong>อากาศ/ไนโตรเจน</strong>ที่ <strong>3.5 bar (50 psig)</strong> หรือ Max Service ΔP นับฟองผ่านท่อ OD 6 mm จุ่มน้ำลึก 12 mm`;
+        }
       } else if (std === 'iso5208') {
         const rate = isoRate.value;
         const pn = Number(isoPn.value);
-        // ISO 5208 3rd Ed. factors (mm³/s per DN for liquid; gas = 30 × liquid)
         const liqFactor = { A: 0, AA: 0.006, B: 0.01, C: 0.03, D: 0.1, E: 0.3, F: 1.0, G: 2.0 }[rate];
         const mm3s = liqFactor * dn * (fluid === 'air' ? 30 : 1);
-        allowMlMin = (mm3s * 60) / 1000; // 1000 mm³ = 1 mL
+        allowMlMin = (mm3s * 60) / 1000;
         allowDisplayVal = fmt(allowMlMin);
         allowDisplayUnit = rate === 'A' ? 'mL/min (No visible leak)' : 'mL/min';
 
@@ -766,7 +756,6 @@
         const holdSec = getHoldSeconds(dn);
         recGuide = `<strong>ค่าแนะนำ ISO 5208 (Rate ${rate}, DN ${dn}):</strong> แรงดันปิดบ่า = <strong>${seatPress}</strong> | Shell Test = <strong>${fmt(pn * 1.5)} bar</strong> | เวลา Hold ขั้นต่ำ = <strong>${holdSec} วินาที</strong>`;
       } else {
-        // API 598 8th Ed.
         const seat = apiSeat.value;
         const cls = Number(apiClass.value);
         const cwpBar = { 150: 19.6, 300: 51.1, 600: 102.1, 900: 153.2, 1500: 255.3 }[cls];
@@ -780,7 +769,6 @@
         recGuide = `<strong>ค่าแนะนำ API 598 (Class ${cls}, DN ${dn}):</strong> Seat Test = <strong>${seatPress}</strong> | Shell Test = <strong>${fmt(cwpBar * 1.5)} bar</strong> | เวลา Hold ขั้นต่ำ = <strong>${holdSec} วินาที</strong>`;
       }
 
-      // Update UI
       document.getElementById('out-meas').textContent = fmt(measMlMin);
       document.getElementById('out-meas-unit').textContent = 'mL/min';
       document.getElementById('out-allow').textContent = allowDisplayVal;
@@ -809,7 +797,6 @@
       ].join('\n');
     }
 
-    // Event bindings
     stdSelect.addEventListener('change', () => {
       toggleStdSections();
       calculate();
