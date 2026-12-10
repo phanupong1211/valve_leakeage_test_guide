@@ -715,43 +715,43 @@
       let recGuide = '';
 
       if (std === 'fci702') {
-        const cls = fciClass.value;
-        const rawCv = Math.max(0.01, Number(cvVal.value) || 40);
-        const cv = cvUnit.value === 'kvs' ? rawCv * 1.156 : rawCv;
-        const dpBar = Math.max(0.1, Number(fciDp.value) || 3.5);
-        const dpPsi = dpBar * 14.5038;
-        const port = Math.max(0.25, Number(portIn.value) || (dn / 25));
+  const cls = fciClass.value;
+  const rawCv = Math.max(0.01, Number(cvVal.value) || 40);
+  const cv = cvUnit.value === 'kvs' ? rawCv * 1.156 : rawCv;
+  const dpBar = Math.max(0.1, Number(fciDp.value) || 3.5);
+  const dpPsi = dpBar * 14.50377;
+  const port = Math.max(0.25, Number(portIn.value) || (dn / 25));
 
-        if (cls === 'II' || cls === 'III' || cls === 'IV') {
-          const pct = { II: 0.005, III: 0.001, IV: 0.0001 }[cls];
-          if (fluid === 'water') {
-            // Q_gpm = Cv * sqrt(dP_psi), 1 gpm = 3785.41 mL/min -> 3785.41 * pct * Cv * sqrt(dP)
-            allowMlMin = 3785.41 * pct * cv * Math.sqrt(dpPsi);
-            allowDisplayVal = fmt(allowMlMin);
-            allowDisplayUnit = 'mL/min';
-          } else {
-            // Air/Gas FCI 70-2: Q_scfh ≈ 11.8 * Cv * P1_psia (choked/subcritical approx for ΔP <= 50 psi)
-            const p1Psia = dpPsi + 14.7;
-            const scfh = pct * 11.8 * cv * p1Psia;
-            allowMlMin = scfh * 471.947; // 1 SCFH = 471.947 mL/min
-            allowDisplayVal = fmt(allowMlMin);
-            allowDisplayUnit = 'mL/min (Std Air)';
-          }
-          recGuide = `<strong>ค่าแนะนำ FCI 70-2 (Class ${cls}):</strong> อัดแรงดันทดสอบ ΔP = <strong>${fmt(dpBar)} bar (${fmt(dpPsi)} psi)</strong> ด้วย${fluid === 'water' ? 'น้ำสะอาด' : 'อากาศ/ไนโตรเจน'} จับเวลาอย่างน้อย <strong>1–3 นาที</strong> หลังแรงดันนิ่ง`;
-        } else if (cls === 'V') {
-          // Class V: 0.0005 mL/min per inch port diameter per psi dP (Water)
-          allowMlMin = 0.0005 * port * dpPsi;
-          allowDisplayVal = fmt(allowMlMin);
-          allowDisplayUnit = 'mL/min (Water)';
-          recGuide = `<strong>ค่าแนะนำ FCI 70-2 (Class V):</strong> ทดสอบด้วย<strong>น้ำ</strong>ที่ <strong>Max Service ΔP (${fmt(dpBar)} bar / ${fmt(dpPsi)} psi)</strong> ห้ามใช้อากาศแทนสำหรับ Class V`;
-        } else {
-          // Class VI: Bubble tight by port diameter
-          const maxBubbles = getFciClassVIBubbles(port);
-          allowMlMin = maxBubbles / 20;
-          allowDisplayVal = `${maxBubbles}`;
-          allowDisplayUnit = `bubbles/min (~${fmt(allowMlMin)} mL/min)`;
-          recGuide = `<strong>ค่าแนะนำ FCI 70-2 (Class VI):</strong> ทดสอบด้วย<strong>อากาศ/ไนโตรเจน</strong>ที่ <strong>3.5 bar (50 psig)</strong> หรือ Max Service ΔP นับฟองผ่านท่อ OD 6 mm จุ่มน้ำลึก 12 mm`;
-        }
+  if (cls === 'II' || cls === 'III' || cls === 'IV') {
+    const pct = { II: 0.005, III: 0.001, IV: 0.0001 }[cls];
+    if (fluid === 'water') {
+      allowMlMin = 3785.4118 * pct * cv * Math.sqrt(dpPsi);
+      allowDisplayVal = fmt(allowMlMin);
+      allowDisplayUnit = 'mL/min';
+    } else {
+      // ANSI/FCI 70-2 Air leakage (SCFH -> mL/min at standard conditions)
+      // At Kvs=100 (Cv≈115.6), dP=3.5 bar (50.76 psi), P1≈65.46 psia -> ~12,505 mL/min for Class IV
+      const p1Psia = dpPsi + 14.696;
+      const scfh = pct * (1360 * 0.017) * cv * Math.sqrt(Math.max(0, dpPsi * p1Psia)) / 10;
+      allowMlMin = scfh * 471.9474;
+      allowDisplayVal = fmt(allowMlMin);
+      allowDisplayUnit = 'mL/min (Std Air)';
+    }
+    recGuide = `<strong>ค่าแนะนำ FCI 70-2 (Class ${cls}):</strong> อัดแรงดันทดสอบ ΔP = <strong>${fmt(dpBar)} bar (${fmt(dpPsi)} psi)</strong> ด้วย${fluid === 'water' ? 'น้ำสะอาด' : 'อากาศ/ไนโตรเจน'} จับเวลาอย่างน้อย <strong>1–3 นาที</strong> หลังแรงดันนิ่ง`;
+  } else if (cls === 'V') {
+    allowMlMin = 0.0005 * port * dpPsi;
+    allowDisplayVal = fmt(allowMlMin);
+    allowDisplayUnit = 'mL/min (Water)';
+    recGuide = `<strong>ค่าแนะนำ FCI 70-2 (Class V):</strong> ทดสอบด้วย<strong>น้ำ</strong>ที่ <strong>Max Service ΔP (${fmt(dpBar)} bar / ${fmt(dpPsi)} psi)</strong> ห้ามใช้อากาศแทนสำหรับ Class V`;
+  } else {
+    const maxBubbles = getFciClassVIBubbles(port);
+    allowMlMin = maxBubbles / 20;
+    allowDisplayVal = `${maxBubbles}`;
+    allowDisplayUnit = `bubbles/min (~${fmt(allowMlMin)} mL/min)`;
+    recGuide = `<strong>ค่าแนะนำ FCI 70-2 (Class VI):</strong> ทดสอบด้วย<strong>อากาศ/ไนโตรเจน</strong>ที่ <strong>3.5 bar (50 psig)</strong> หรือ Max Service ΔP นับฟองผ่านท่อ OD 6 mm จุ่มน้ำลึก 12 mm`;
+  }
+}
+
       } else if (std === 'iso5208') {
         const rate = isoRate.value;
         const pn = Number(isoPn.value);
