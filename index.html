@@ -11,15 +11,15 @@
   <style>
     /* ---------- Palette: minimal earth-tone light blue ---------- */
     :root {
-      --bg:#f2f6f7;          /* mist */
+      --bg:#f2f6f7;
       --card:#fcfdfd;
-      --ink:#2c434d;         /* slate */
+      --ink:#2c434d;
       --muted:#6b8590;
       --line:#e0e9ec;
-      --sky:#e6eff3;         /* light blue tint */
+      --sky:#e6eff3;
       --sky-2:#d3e3ea;
-      --accent:#5f8ca1;      /* dusty blue */
-      --deep:#46697b;        /* deep dusty blue */
+      --accent:#5f8ca1;
+      --deep:#46697b;
       --sand:#efe8da;
       --ok-bg:#e6efe8;  --ok-ink:#3d6a4f;  --ok-bd:#c6dccd;
       --bad-bg:#f5e5e0; --bad-ink:#9b4a3b; --bad-bd:#e8c8bf;
@@ -62,22 +62,6 @@
     }
     .brand-title { margin:0; font-size:17px; font-weight:600; color:var(--ink); line-height:1.25; white-space:nowrap; }
 
-    .formula-list { display:grid; gap:10px; margin-top:14px; }
-.formula-card {
-  background:#fff; border:1px solid var(--line); border-radius:14px;
-  padding:12px 14px; display:flex; flex-direction:column; gap:6px;
-}
-.formula-tag {
-  align-self:flex-start; padding:3px 10px; border-radius:8px;
-  background:var(--sky); color:var(--deep); font-size:12px; font-weight:600;
-}
-.formula-eq {
-  display:block; padding:9px 11px; border-radius:10px;
-  background:var(--sand); color:#6a5530; font-size:12px; line-height:1.6;
-  white-space:normal; overflow-wrap:anywhere;
-}
-.formula-note { margin:0; font-size:12px; color:var(--muted); line-height:1.6; overflow-wrap:anywhere; }
-
     /* ---------- Sticky dock ---------- */
     .sticky-dock {
       position:-webkit-sticky;
@@ -103,7 +87,7 @@
     .tab-btn svg { width:15px; height:15px; flex:none; }
     .tab-btn.active { background:#fff; color:var(--deep); box-shadow:0 1px 4px rgba(70,105,123,.14); }
 
-    /* ---------- Pinned bar (แสดงและตรึงเฉพาะหน้าคำนวณ) ---------- */
+    /* ---------- Pinned bar ---------- */
     .pinned-bar {
       margin-top:8px; background:var(--deep); color:#fff; border-radius:14px;
       padding:10px 12px; display:grid; grid-template-columns:1fr 1fr auto;
@@ -211,6 +195,7 @@
       background:#fff; color:var(--ink); font-size:16px; padding:0 12px;
       text-overflow:ellipsis;
     }
+    input::placeholder { color:#9db2bb; }
     select { background:#f9fbfc; cursor:pointer; padding-right:6px; }
     input:disabled,select:disabled { background:#eff4f6; color:#7d949e; cursor:not-allowed; }
     .hint { margin:6px 0 0; font-size:12px; color:var(--muted); line-height:1.55; overflow-wrap:anywhere; }
@@ -247,49 +232,67 @@
     .debug-content { margin-top:8px; line-height:1.6; overflow-wrap:anywhere; }
 
     /* ---------- Reference tables → การ์ดบนมือถือ ---------- */
-.table-wrap { border:0; border-radius:0; margin:8px 0 18px; overflow:visible; background:none; }
-table, tbody, tr, td { display:block; width:100%; }
-thead { display:none; }
+    .table-wrap { border:0; border-radius:0; margin:8px 0 18px; overflow:visible; background:none; }
+    table, tbody, tr, td { display:block; width:100%; }
+    thead { display:none; }
+    tr {
+      background:#fff; border:1px solid var(--line); border-radius:14px;
+      padding:12px 14px; margin-bottom:8px;
+    }
+    td {
+      padding:0; border:0; font-size:13px; line-height:1.65;
+      overflow-wrap:break-word; text-align:left;
+    }
+    td:first-child { margin-bottom:8px; }
+    td:first-child strong {
+      display:inline-block; padding:3px 10px; border-radius:8px;
+      background:var(--sky); color:var(--deep); font-size:12.5px; font-weight:600;
+    }
+    code {
+      font-family:ui-monospace,Menlo,Consolas,monospace; font-size:11.5px;
+      background:var(--sand); padding:1px 5px; border-radius:5px; color:#6a5530;
+      white-space:normal; overflow-wrap:anywhere;
+    }
+    td code { display:inline-block; margin:2px 0; }
+    .badge-std {
+      display:block; padding:7px 11px; border-radius:10px; font-size:13px;
+      font-weight:600; background:var(--sky); color:var(--deep); margin-bottom:6px; line-height:1.45;
+    }
 
-tr {
-  background:#fff; border:1px solid var(--line); border-radius:14px;
-  padding:12px 14px; margin-bottom:8px;
-}
-td {
-  padding:0; border:0; font-size:13px; line-height:1.65;
-  overflow-wrap:break-word;          /* เปลี่ยนจาก anywhere */
-}
-td:first-child { margin-bottom:8px; }
-td:first-child strong {
-  display:inline-block; padding:3px 10px; border-radius:8px;
-  background:var(--sky); color:var(--deep); font-size:12.5px; font-weight:600;
-}
-td code { display:inline-block; margin:2px 0; }
+    /* ---------- SOP (ข้อความปกติ) ---------- */
+    .sop-group { margin-bottom:18px; }
+    .sop-title {
+      margin:0 0 8px; padding:8px 12px; border-radius:10px;
+      background:var(--sky); color:var(--deep);
+      font-size:14px; font-weight:600; line-height:1.45;
+    }
+    .sop-steps { margin:0; padding:0 4px 0 28px; }
+    .sop-steps li {
+      padding:6px 0; font-size:13.5px; line-height:1.7; color:#41606c;
+      overflow-wrap:break-word;
+    }
+    .sop-steps li::marker { color:var(--accent); font-weight:600; }
+    .sop-steps li.warn {
+      color:var(--warn-ink); background:var(--warn-bg);
+      border-radius:8px; padding:8px 10px; margin:4px 0 4px -4px;
+    }
 
-    /* ---------- SOP ---------- */
-    .sop-prog-wrap { margin-bottom:12px; }
-    .sop-prog-track { height:8px; border-radius:999px; background:var(--sky); overflow:hidden; }
-    .sop-prog-fill { height:100%; background:var(--accent); width:0; transition:width .2s ease; }
-    .sop-prog-meta { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12.5px; color:var(--muted); margin-top:6px; }
-    .sop-prog-meta span { white-space:nowrap; }
-    .sop-group { border:1px solid var(--line); border-radius:14px; margin-bottom:10px; background:#fff; overflow:hidden; }
-    .sop-group summary {
-      padding:13px 14px; font-weight:600; font-size:14px; color:var(--ink);
-      cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:8px;
-      background:#f7fafb; list-style:none;
+    /* ---------- สูตรอ้างอิง (กล่อง) ---------- */
+    .formula-list { display:grid; gap:10px; margin-top:14px; }
+    .formula-card {
+      background:#fff; border:1px solid var(--line); border-radius:14px;
+      padding:12px 14px; display:flex; flex-direction:column; gap:6px;
     }
-    .sop-group summary::-webkit-details-marker { display:none; }
-    .sop-group summary span:first-child { min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .sop-item {
-      display:flex; gap:11px; align-items:flex-start; padding:12px 14px;
-      border-top:1px solid var(--line); font-size:13.5px; line-height:1.6; color:#41606c; cursor:pointer;
+    .formula-tag {
+      align-self:flex-start; padding:3px 10px; border-radius:8px;
+      background:var(--sky); color:var(--deep); font-size:12px; font-weight:600;
     }
-    .sop-item span { min-width:0; overflow-wrap:anywhere; }
-    .sop-item input[type="checkbox"] {
-      width:20px; height:20px; min-height:20px; margin:2px 0 0; padding:0; accent-color:var(--accent); flex:none;
+    .formula-eq {
+      display:block; padding:9px 11px; border-radius:10px;
+      background:var(--sand); color:#6a5530; font-size:12px; line-height:1.6;
+      white-space:normal; overflow-wrap:anywhere;
     }
-    .sop-item.warn { color:var(--warn-ink); background:#fbf7ec; }
-    .sop-item.done span { opacity:.5; text-decoration:line-through; }
+    .formula-note { margin:0; font-size:12px; color:var(--muted); line-height:1.6; overflow-wrap:anywhere; }
 
     .footer-note { text-align:center; font-size:11.5px; color:#8aa0a9; margin-top:18px; line-height:1.7; overflow-wrap:anywhere; }
   </style>
@@ -317,7 +320,6 @@ td code { display:inline-block; margin:2px 0; }
         </button>
       </nav>
 
-      <!-- แถบตรึงค่าที่วัดได้กับเกณฑ์สูงสุด (ตรึงด้านบนเฉพาะหน้าคำนวณ) -->
       <div id="pinned-bar" class="pinned-bar" aria-live="polite">
         <div class="pin-col">
           <p class="pin-lbl">ค่าที่วัดได้ (mL/min)</p>
@@ -426,8 +428,8 @@ td code { display:inline-block; margin:2px 0; }
         <div class="field">
           <label for="measMethod">วิธีวัด (Measurement Method)</label>
           <select id="measMethod">
-            <option value="flow">อ่านจากมิเตอร์วัดอัตราไหล</option>
-            <option value="volume" selected>ตวงปริมาตร / นับหยด / นับฟอง</option>
+            <option value="flow" selected>อ่านจากมิเตอร์วัดอัตราไหล</option>
+            <option value="volume">ตวงปริมาตร / นับหยด / นับฟอง</option>
             <option value="decay">วัดความดันตก (เฉพาะก๊าซ)</option>
           </select>
         </div>
@@ -448,7 +450,7 @@ td code { display:inline-block; margin:2px 0; }
           <div class="field">
             <label for="time-val">เวลาที่จับวัด</label>
             <div class="row-input">
-              <input id="time-val" type="number" min="0.000001" step="any" inputmode="decimal" value="1">
+              <input id="time-val" type="number" min="0.000001" step="any" inputmode="decimal" placeholder="เช่น 1">
               <select id="time-unit" aria-label="หน่วยเวลา">
                 <option value="min" selected>นาที</option>
                 <option value="sec">วินาที</option>
@@ -537,12 +539,12 @@ td code { display:inline-block; margin:2px 0; }
 
         <div class="gauge-wrap">
           <div class="gauge-track">
-            <div id="gauge-fill" class="gauge-fill ok" style="width:1%"></div>
+            <div id="gauge-fill" class="gauge-fill ok" style="width:0%"></div>
             <div class="gauge-mark" title="ขีดจำกัดเกณฑ์มาตรฐาน 100%"></div>
           </div>
           <div class="gauge-labels">
             <span>0%</span>
-            <span id="gauge-pct">ใช้ 0.04% ของเกณฑ์</span>
+            <span id="gauge-pct">รอกรอกข้อมูล</span>
             <span>200%+</span>
           </div>
         </div>
@@ -557,11 +559,11 @@ td code { display:inline-block; margin:2px 0; }
         </div>
 
         <div id="rec-strip" class="rec-strip">
-          <strong>แนวทางแรงดันทดสอบ:</strong> กำลังคำนวณ...
+          <strong>แนวทางแรงดันทดสอบ:</strong> กรอกข้อมูลข้อ 1 เพื่อแสดงแนวทาง
         </div>
 
         <div id="verdict-box" class="verdict info">
-          กำลังตรวจสอบผล...
+          กรอกค่าในข้อ 1 ให้ครบ ระบบจะคำนวณเกณฑ์สูงสุดให้อัตโนมัติ
         </div>
 
         <div class="res-actions">
@@ -679,44 +681,35 @@ td code { display:inline-block; margin:2px 0; }
           <h2>ขั้นตอนทดสอบภาคสนาม</h2>
         </div>
 
-        <div class="sop-prog-wrap">
-          <div class="sop-prog-track"><div id="sop-prog-fill" class="sop-prog-fill"></div></div>
-          <div class="sop-prog-meta">
-            <span id="sop-prog-txt">ทำแล้ว 0 / 13 ขั้นตอน</span>
-            <button id="sop-reset-btn" type="button" style="border:0;background:none;color:var(--accent);font-size:12.5px;font-weight:500;cursor:pointer;padding:6px 0;white-space:nowrap;">ล้างเครื่องหมาย</button>
-          </div>
-        </div>
-
         <div id="sop-list"></div>
 
         <div class="formula-list">
-  <div class="formula-card">
-    <span class="formula-tag">FCI 70-2 · ก๊าซ Class II–IV</span>
-    <p class="formula-note">สมการ IEC 60534-2-1 / ISA-75.01</p>
-    <code class="formula-eq">Q (Nm³/h) = 22.4 × Cv × P1(kPa abs) × Y × √(x / (M × T1(K) × Z))</code>
-    <p class="formula-note">x = min(ΔP/P1, Fk·xT) &nbsp;|&nbsp; Y = 1 − x/(3·Fk·xT)</p>
-  </div>
+          <div class="formula-card">
+            <span class="formula-tag">FCI 70-2 · ก๊าซ Class II–IV</span>
+            <p class="formula-note">สมการ IEC 60534-2-1 / ISA-75.01</p>
+            <code class="formula-eq">Q (Nm³/h) = 22.4 × Cv × P1(kPa abs) × Y × √(x / (M × T1(K) × Z))</code>
+            <p class="formula-note">x = min(ΔP/P1, Fk·xT) &nbsp;|&nbsp; Y = 1 − x/(3·Fk·xT)</p>
+          </div>
 
-  <div class="formula-card">
-    <span class="formula-tag">FCI 70-2 · น้ำ Class II–IV</span>
-    <code class="formula-eq">Q (gpm) = %Class × Cv × √ΔP(psi)</code>
-    <p class="formula-note">1 gpm = 3,785.41 mL/min</p>
-  </div>
+          <div class="formula-card">
+            <span class="formula-tag">FCI 70-2 · น้ำ Class II–IV</span>
+            <code class="formula-eq">Q (gpm) = %Class × Cv × √ΔP(psi)</code>
+            <p class="formula-note">1 gpm = 3,785.41 mL/min</p>
+          </div>
 
-  <div class="formula-card">
-    <span class="formula-tag">FCI 70-2 · Class VI</span>
-    <code class="formula-eq">1 mL ≈ 6.67 bubbles</code>
-    <p class="formula-note">เช่น 1" = 0.15 mL/min = 1 bubble/min ด้วยท่อ ID 6 mm จุ่มลึก 3–6 mm</p>
-  </div>
+          <div class="formula-card">
+            <span class="formula-tag">FCI 70-2 · Class VI</span>
+            <code class="formula-eq">1 mL ≈ 6.67 bubbles</code>
+            <p class="formula-note">เช่น 1" = 0.15 mL/min = 1 bubble/min ด้วยท่อ ID 6 mm จุ่มลึก 3–6 mm</p>
+          </div>
 
-  <div class="formula-card">
-    <span class="formula-tag">API 598 · Table 6</span>
-    <code class="formula-eq">1 mL = 16 drops (น้ำ)</code>
-    <code class="formula-eq">1 mL = 100 bubbles (ก๊าซ)</code>
-    <p class="formula-note">Metal-seated ≥ 2½": น้ำ 2×NPS drops/min • ก๊าซ 4×NPS bubbles/min</p>
-  </div>
-</div>
-
+          <div class="formula-card">
+            <span class="formula-tag">API 598 · Table 6</span>
+            <code class="formula-eq">1 mL = 16 drops (น้ำ)</code>
+            <code class="formula-eq">1 mL = 100 bubbles (ก๊าซ)</code>
+            <p class="formula-note">Metal-seated ≥ 2½": น้ำ 2×NPS drops/min • ก๊าซ 4×NPS bubbles/min</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -736,7 +729,7 @@ td code { display:inline-block; margin:2px 0; }
       if (e.touches && e.touches.length > 1) e.preventDefault();
     }, { passive:false });
 
-    // Tabs switching (แสดงและตรึงแถบค่าที่วัดได้/เกณฑ์สูงสุดเฉพาะหน้าคำนวณ)
+    // Tabs switching
     const tabBtns = document.querySelectorAll('.tab-btn');
     const panels = document.querySelectorAll('.panel');
     const pinnedBar = document.getElementById('pinned-bar');
@@ -761,27 +754,16 @@ td code { display:inline-block; margin:2px 0; }
       'API_598': 'ใช้กับวาล์วทั่วไปในงานโรงกลั่น/ปิโตรเคมี เช่น Gate, Globe, Plug, Ball, Check และ Butterfly Valve ครอบคลุมการทดสอบ Shell, Backseat และ Seat Closure'
     };
 
-    // Engineering constants & lookup tables (Verified against ANSI/FCI 70-2, ISO 5208, API 598)
+    // Engineering constants & lookup tables
     const DEFAULT_XT_ANSI_FCI = 0.70;
-    const DROP_MM3 = 62.5;          // API 598 Note a: 1 mL = 16 drops (62.5 mm3/drop)
-    const BUB_API_MM3 = 10.0;       // API 598 Note a: 1 mL = 100 bubbles (10.0 mm3/bubble)
-    const BUB_ISO_MM3 = 65.45;      // ISO 5208 Table 4 conversion: 1 bubble ≈ 65.45 mm3 (~15.28 bubbles/mL)
-    const BUB_FCI_VI_MM3 = 150.0;   // ANSI/FCI 70-2 Table 2 (Class VI): 0.15 mL/min = 1 bubble/min (~6.67 bubbles/mL)
+    const DROP_MM3 = 62.5;
+    const BUB_API_MM3 = 10.0;
+    const BUB_ISO_MM3 = 65.45;
+    const BUB_FCI_VI_MM3 = 150.0;
 
-    // ตารางแปลง NPS (นิ้ว) -> DN (มม.) ตาม ISO 5208 Annex A (Table A.1) และ API 598
     const NPS_TO_DN = {
-      "1": 25,
-      "1.5": 40,
-      "2": 50,
-      "2.5": 65,
-      "3": 80,
-      "4": 100,
-      "6": 150,
-      "8": 200,
-      "10": 250,
-      "12": 300,
-      "14": 350,
-      "16": 400
+      "1": 25, "1.5": 40, "2": 50, "2.5": 65, "3": 80, "4": 100,
+      "6": 150, "8": 200, "10": 250, "12": 300, "14": 350, "16": 400
     };
 
     const ANSI_FCI_LEAK_CLASS_FACTORS = {
@@ -792,7 +774,6 @@ td code { display:inline-block; margin:2px 0; }
       "I": null
     };
 
-    // ANSI/FCI 70-2 Table 2 (Class VI) — 1" ถึง 8" มีทั้ง mL/min และ bubbles/min; 10" ถึง 16" มีเฉพาะ mL/min
     const ANSI_FCI_CLASS_VI_TABLE = {
       "1":   { mlMin: 0.15, bubblesMin: 1 },
       "1.5": { mlMin: 0.30, bubblesMin: 2 },
@@ -808,20 +789,11 @@ td code { display:inline-block; margin:2px 0; }
       "16":  { mlMin: 28.4, bubblesMin: null }
     };
 
-    // ISO 5208 Table 4: Gas (mm3/s * DN) -> แปลงเป็น mL/min = (factor * DN * 60) / 1000
     const ISO_5208_GAS_FACTOR_MM3S_PER_DN = {
-      "rate a": 0,
-      "rate b": 0.3,
-      "rate c": 3.0,
-      "rate d": 30.0
+      "rate a": 0, "rate b": 0.3, "rate c": 3.0, "rate d": 30.0
     };
-
-    // ISO 5208 Table 4: Liquid (mm3/s * DN)
     const ISO_5208_LIQUID_FACTOR_MM3S_PER_DN = {
-      "rate a": 0,
-      "rate b": 0.01,
-      "rate c": 0.03,
-      "rate d": 0.10
+      "rate a": 0, "rate b": 0.01, "rate c": 0.03, "rate d": 0.10
     };
 
     const STANDARD_VALVE_INCH_SIZES = Object.keys(NPS_TO_DN).map(Number).sort((a, b) => a - b);
@@ -1093,33 +1065,45 @@ td code { display:inline-block; margin:2px 0; }
       return { mlMin, obsSec: dtSec, rawBubblesMin: null };
     }
 
+    // ตรวจว่าข้อ 1 กรอกครบพอจะคำนวณเกณฑ์หรือยัง
     function hasEmptyRequired() {
-  const std = standardSelect.value, cls = leakClassSelect.value;
-  const m = measMethodSelect.value;
-  const need = m === 'volume' ? [volVal, timeVal]
-             : m === 'flow'   ? [flowVal]
-             : [decayVol, decayDp, decayTime];
-  if (std === 'ANSI/FCI' && cls !== 'V' && cls !== 'VI') need.push(cvInput);
-  else need.push(valveSizeInput);
-  return need.some(el => el.value.trim() === '');
-}
+      const std = standardSelect.value, cls = leakClassSelect.value;
+      const el = (std === 'ANSI/FCI' && cls !== 'V' && cls !== 'VI') ? cvInput : valveSizeInput;
+      return el.value.trim() === '';
+    }
 
-function showEmptyState() {
-  ['pin-meas','pin-allow','out-meas','out-allow','out-m3h','out-conv']
-    .forEach(id => document.getElementById(id).textContent = '—');
-  const b = document.getElementById('pin-badge');
-  b.className = 'pin-badge warn'; b.textContent = '—';
-  document.getElementById('gauge-fill').style.width = '0%';
-  document.getElementById('gauge-pct').textContent = 'รอกรอกข้อมูล';
-  const v = document.getElementById('verdict-box');
-  v.className = 'verdict info';
-  v.textContent = 'กรอกค่าในข้อ 1 และ 2 ให้ครบ ระบบจะคำนวณให้อัตโนมัติ';
-  lastReport = '';
-}
+    // ตรวจว่าข้อ 2 (ค่าที่วัดได้) ยังว่างอยู่หรือไม่
+    function isMeasEmpty() {
+      const m = measMethodSelect.value;
+      const els = m === 'volume' ? [volVal, timeVal]
+                : m === 'flow'   ? [flowVal]
+                : [decayVol, decayDp, decayTime];
+      return els.some(el => el.value.trim() === '');
+    }
+
+    function showEmptyState() {
+      ['pin-meas','pin-allow','out-meas','out-allow','out-m3h','out-conv']
+        .forEach(id => document.getElementById(id).textContent = '—');
+      document.getElementById('out-allow-unit').textContent = 'mL/min';
+      document.getElementById('out-conv-lbl').textContent = 'ที่วัดได้เทียบเท่า';
+      const b = document.getElementById('pin-badge');
+      b.className = 'pin-badge warn'; b.textContent = '—';
+      const gf = document.getElementById('gauge-fill');
+      gf.className = 'gauge-fill ok';
+      gf.style.width = '0%';
+      document.getElementById('gauge-pct').textContent = 'รอกรอกข้อมูล';
+      document.getElementById('rec-strip').innerHTML = '<strong>แนวทางแรงดันทดสอบ:</strong> กรอกข้อมูลข้อ 1 เพื่อแสดงแนวทาง';
+      debugDetailsDiv.innerHTML = '';
+      const v = document.getElementById('verdict-box');
+      v.className = 'verdict info';
+      v.textContent = 'กรอกค่าในข้อ 1 ให้ครบ ระบบจะคำนวณเกณฑ์สูงสุดให้อัตโนมัติ';
+      lastReport = '';
+    }
 
     function calculateLeakage() {
       errMsg.textContent = '';
       copyStatus.textContent = '';
+
       if (hasEmptyRequired()) { showEmptyState(); return; }
 
       const selectedStandard = standardSelect.value;
@@ -1129,7 +1113,8 @@ function showEmptyState() {
       const leakClass = leakClassSelect.value;
       const valveSizeInches = parseFloat(valveSizeInput.value);
 
-      const meas = getMeasuredMlMin();
+      const noMeas = isMeasEmpty();
+      const meas = noMeas ? { mlMin: 0, obsSec: null, rawBubblesMin: null } : getMeasuredMlMin();
       if (meas.err) {
         errMsg.textContent = meas.err;
         return;
@@ -1341,6 +1326,37 @@ function showEmptyState() {
         debugHtml = `Standard: API 598 | Type: ${leakClass} | NPS ${sizeKey}" (DN ${dnMm}) | Class: ${apiRatingSelect.value} | Fluid: ${medium}`;
       }
 
+      // ยังไม่มีค่าที่วัดได้ → แสดงเฉพาะเกณฑ์สูงสุด ยังไม่ตัดสิน PASS/FAIL
+      if (noMeas) {
+        const allowTxt = fmtNum(permissibleMlMin, 4);
+        document.getElementById('pin-meas').textContent = '—';
+        document.getElementById('pin-allow').textContent = allowTxt;
+        const pb = document.getElementById('pin-badge');
+        pb.className = 'pin-badge warn';
+        pb.textContent = 'รอค่าวัด';
+
+        document.getElementById('out-meas').textContent = '—';
+        document.getElementById('out-allow').textContent = allowTxt;
+        document.getElementById('out-allow-unit').textContent = allowUnitLabel;
+        document.getElementById('out-m3h').textContent = `${permissibleM3h.toFixed(7)} m³/h`;
+        document.getElementById('out-conv-lbl').textContent = 'ที่วัดได้เทียบเท่า';
+        document.getElementById('out-conv').textContent = '—';
+
+        const gf = document.getElementById('gauge-fill');
+        gf.className = 'gauge-fill ok';
+        gf.style.width = '0%';
+        document.getElementById('gauge-pct').textContent = 'รอค่าที่วัดได้';
+
+        document.getElementById('rec-strip').innerHTML = recHtml;
+        debugDetailsDiv.innerHTML = debugHtml;
+
+        const vb = document.getElementById('verdict-box');
+        vb.className = 'verdict info';
+        vb.textContent = `เกณฑ์สูงสุดที่อนุญาต ${allowTxt} mL/min • กรอกค่าที่วัดได้ในข้อ 2 เพื่อตรวจ PASS/FAIL`;
+        lastReport = '';
+        return;
+      }
+
       // Evaluate PASS / FAIL & Ratio
       let ratio = 0;
       let pass = false;
@@ -1414,7 +1430,7 @@ function showEmptyState() {
       ].join('\n');
     }
 
-    // Interactive SOP Checklist
+    // SOP (ข้อความปกติ)
     const SOP_DATA = [
       {
         id: 'pre', title: '1 · เตรียมความพร้อมก่อนทดสอบ',
@@ -1451,54 +1467,15 @@ function showEmptyState() {
       }
     ];
 
-    function renderSopChecklist() {
-      let saved = {};
-      try { saved = JSON.parse(localStorage.getItem('vf_sop_v2') || '{}'); } catch (e) {}
-
-      let total = 0, done = 0;
-      SOP_DATA.forEach(g => g.items.forEach((_, idx) => {
-        total++;
-        if (saved[g.id + idx]) done++;
-      }));
-
-      document.getElementById('sop-prog-fill').style.width = `${total ? (done / total) * 100 : 0}%`;
-      document.getElementById('sop-prog-txt').textContent = `ทำแล้ว ${done} / ${total} ขั้นตอน`;
-
-      const listEl = document.getElementById('sop-list');
-      const openIds = new Set([...listEl.querySelectorAll('details[open]')].map(d => d.dataset.gid));
-      const firstRender = listEl.children.length === 0;
-
-      listEl.innerHTML = SOP_DATA.map((g, gi) => {
-        const gDone = g.items.filter((_, idx) => saved[g.id + idx]).length;
-        const rows = g.items.map((it, idx) => {
-          const key = g.id + idx;
-          const checked = !!saved[key];
-          return `<label class="sop-item${it.warn ? ' warn' : ''}${checked ? ' done' : ''}">
-            <input type="checkbox" data-sop="${key}" ${checked ? 'checked' : ''}>
-            <span>${it.warn ? '⚠ ' : ''}${it.txt}</span>
-          </label>`;
-        }).join('');
-        const isOpen = firstRender ? gi === 0 : openIds.has(g.id);
-        return `<details class="sop-group" data-gid="${g.id}" ${isOpen ? 'open' : ''}>
-          <summary><span>${g.title}</span><span style="font-size:12.5px;color:var(--accent);flex:none;">${gDone}/${g.items.length}</span></summary>
-          <div>${rows}</div>
-        </details>`;
-      }).join('');
-
-      listEl.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-        cb.addEventListener('change', () => {
-          if (cb.checked) saved[cb.dataset.sop] = 1;
-          else delete saved[cb.dataset.sop];
-          try { localStorage.setItem('vf_sop_v2', JSON.stringify(saved)); } catch (e) {}
-          renderSopChecklist();
-        });
-      });
+    function renderSop() {
+      document.getElementById('sop-list').innerHTML = SOP_DATA.map(g => `
+        <div class="sop-group">
+          <h3 class="sop-title">${g.title}</h3>
+          <ol class="sop-steps">
+            ${g.items.map(it => `<li class="${it.warn ? 'warn' : ''}">${it.warn ? '⚠ ' : ''}${it.txt}</li>`).join('')}
+          </ol>
+        </div>`).join('');
     }
-
-    document.getElementById('sop-reset-btn').addEventListener('click', () => {
-      try { localStorage.removeItem('vf_sop_v2'); } catch (e) {}
-      renderSopChecklist();
-    });
 
     // Event listeners
     standardSelect.addEventListener('change', () => {
@@ -1534,14 +1511,18 @@ function showEmptyState() {
       mediumSelect.value = 'air';
       measMethodSelect.value = 'volume';
       cvUnitSelect.value = 'kvs';
-      cvInput.value = '';
       xtInput.value = String(DEFAULT_XT_ANSI_FCI);
       tempCInput.value = '20';
-      inletPressureInput.value = '3.5';
+      // ล้างค่าเฉพาะงาน
+      cvInput.value = '';
       valveSizeInput.value = '';
       volVal.value = '';
+      timeVal.value = '';
+      flowVal.value = '';
+      decayVol.value = '';
+      decayDp.value = '';
+      decayTime.value = '';
       volUnit.value = 'ml';
-      timeVal.value = '1';
       timeUnit.value = 'min';
       syncMeasMethodUI();
       updateLeakClassOptions();
@@ -1549,7 +1530,10 @@ function showEmptyState() {
     });
 
     document.getElementById('btn-copy').addEventListener('click', () => {
-      if (!lastReport) return;
+      if (!lastReport) {
+        copyStatus.textContent = 'ยังไม่มีผลให้คัดลอก';
+        return;
+      }
       const ta = document.createElement('textarea');
       ta.value = lastReport;
       ta.style.position = 'fixed';
@@ -1565,7 +1549,7 @@ function showEmptyState() {
       syncMeasMethodUI();
       updateLeakClassOptions();
       calculateLeakage();
-      renderSopChecklist();
+      renderSop();
     }
 
     if (document.readyState === 'loading') {
