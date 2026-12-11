@@ -62,6 +62,22 @@
     }
     .brand-title { margin:0; font-size:17px; font-weight:600; color:var(--ink); line-height:1.25; white-space:nowrap; }
 
+    .formula-list { display:grid; gap:10px; margin-top:14px; }
+.formula-card {
+  background:#fff; border:1px solid var(--line); border-radius:14px;
+  padding:12px 14px; display:flex; flex-direction:column; gap:6px;
+}
+.formula-tag {
+  align-self:flex-start; padding:3px 10px; border-radius:8px;
+  background:var(--sky); color:var(--deep); font-size:12px; font-weight:600;
+}
+.formula-eq {
+  display:block; padding:9px 11px; border-radius:10px;
+  background:var(--sand); color:#6a5530; font-size:12px; line-height:1.6;
+  white-space:normal; overflow-wrap:anywhere;
+}
+.formula-note { margin:0; font-size:12px; color:var(--muted); line-height:1.6; overflow-wrap:anywhere; }
+
     /* ---------- Sticky dock ---------- */
     .sticky-dock {
       position:-webkit-sticky;
@@ -305,13 +321,13 @@ td code { display:inline-block; margin:2px 0; }
       <div id="pinned-bar" class="pinned-bar" aria-live="polite">
         <div class="pin-col">
           <p class="pin-lbl">ค่าที่วัดได้ (mL/min)</p>
-          <div class="pin-val" id="pin-meas">5</div>
+          <div class="pin-val" id="pin-meas">—</div>
         </div>
         <div class="pin-col">
           <p class="pin-lbl">เกณฑ์สูงสุด (mL/min)</p>
-          <div class="pin-val highlight" id="pin-allow">11,753.4</div>
+          <div class="pin-val highlight" id="pin-allow">—</div>>
         </div>
-        <span id="pin-badge" class="pin-badge ok">PASS</span>
+        <span id="pin-badge" class="pin-badge warn">—</span>
       </div>
     </div>
 
@@ -351,7 +367,7 @@ td code { display:inline-block; margin:2px 0; }
         <div class="field" id="cvContainer">
           <label for="cv">ค่า Cv หรือ Kvs</label>
           <div class="row-input">
-            <input id="cv" type="number" min="0.001" step="any" inputmode="decimal" value="100">
+            <input id="cv" type="number" min="0.001" step="any" inputmode="decimal" placeholder="เช่น 100">
             <select id="cvUnit" aria-label="หน่วย Cv หรือ Kvs">
               <option value="cv">Cv</option>
               <option value="kvs" selected>Kvs</option>
@@ -380,7 +396,7 @@ td code { display:inline-block; margin:2px 0; }
 
         <div class="field" id="valveSizeContainer" style="display:none;">
           <label for="valveSize">ขนาดวาล์ว / Seat Ø (นิ้ว)</label>
-          <input id="valveSize" type="number" min="0.1" step="any" inputmode="decimal" value="4">
+          <input id="valveSize" type="number" min="0.1" step="any" inputmode="decimal" placeholder="เช่น 4">
           <p class="warn-inline" id="valveSizeWarning" style="display:none;"></p>
         </div>
 
@@ -420,7 +436,7 @@ td code { display:inline-block; margin:2px 0; }
           <div class="field">
             <label for="vol-val">ปริมาณที่รั่วที่วัดได้</label>
             <div class="row-input">
-              <input id="vol-val" type="number" min="0" step="any" inputmode="decimal" value="5">
+              <input id="vol-val" type="number" min="0" step="any" inputmode="decimal" placeholder="0">
               <select id="vol-unit" aria-label="หน่วยปริมาณที่วัดได้">
                 <option value="ml" selected>mL</option>
                 <option value="l">L</option>
@@ -445,7 +461,7 @@ td code { display:inline-block; margin:2px 0; }
         <div id="meas-flow-box" class="field" style="display:none;">
           <label for="flow-val">อัตรารั่วที่อ่านจากมิเตอร์</label>
           <div class="row-input">
-            <input id="flow-val" type="number" min="0" step="any" inputmode="decimal" value="5">
+            <input id="flow-val" type="number" min="0" step="any" inputmode="decimal" placeholder="0">
             <select id="flow-unit" aria-label="หน่วยมิเตอร์">
               <option value="mlmin" selected>mL/min</option>
               <option value="lmin">L/min</option>
@@ -458,12 +474,12 @@ td code { display:inline-block; margin:2px 0; }
         <div id="meas-decay-box" style="display:none;">
           <div class="field">
             <label for="decay-vol">ปริมาตรระบบด้านอัด (ลิตร)</label>
-            <input id="decay-vol" type="number" min="0.001" step="any" inputmode="decimal" value="2.5">
+            <input id="decay-vol" type="number" min="0.001" step="any" inputmode="decimal" placeholder="เช่น 2.5">
           </div>
           <div class="field">
             <label for="decay-dp">ความดันที่ตกลง (ΔP)</label>
             <div class="row-input">
-              <input id="decay-dp" type="number" min="0" step="any" inputmode="decimal" value="0.05">
+              <input id="decay-dp" type="number" min="0" step="any" inputmode="decimal" placeholder="เช่น 0.05">
               <select id="decay-unit">
                 <option value="bar" selected>bar</option>
                 <option value="psi">psi</option>
@@ -474,7 +490,7 @@ td code { display:inline-block; margin:2px 0; }
           <div class="field">
             <label for="decay-time">เวลาที่จับวัดความดันตก</label>
             <div class="row-input">
-              <input id="decay-time" type="number" min="0.000001" step="any" inputmode="decimal" value="60">
+              <input id="decay-time" type="number" min="0.000001" step="any" inputmode="decimal" placeholder="เช่น 60">
               <select id="decay-tunit">
                 <option value="sec" selected>วินาที</option>
                 <option value="min">นาที</option>
@@ -509,12 +525,12 @@ td code { display:inline-block; margin:2px 0; }
         <div class="res-grid">
           <div class="res-box">
             <p class="res-lbl">ค่าที่วัดได้ (Measured)</p>
-            <div class="res-val" id="out-meas">5</div>
+            <div class="res-val" id="out-meas">—</div>
             <div class="res-unit">mL/min</div>
           </div>
           <div class="res-box allow">
             <p class="res-lbl">เกณฑ์สูงสุด (Max Limit)</p>
-            <div class="res-val" id="out-allow">11,753.4</div>
+            <div class="res-val" id="out-allow">—</div>
             <div class="res-unit" id="out-allow-unit">mL/min</div>
           </div>
         </div>
@@ -533,11 +549,11 @@ td code { display:inline-block; margin:2px 0; }
 
         <div class="conv-row">
           <span>เกณฑ์อนุญาต (m³/h)</span>
-          <strong id="out-m3h">0.0007503 m³/h</strong>
+          <strong id="out-m3h">—</strong>
         </div>
         <div class="conv-row">
           <span id="out-conv-lbl">ที่วัดได้เทียบเท่า</span>
-          <strong id="out-conv">0.005 L/min • ~33.3 bubbles/min</strong>
+          <strong id="out-conv">—</strong>>
         </div>
 
         <div id="rec-strip" class="rec-strip">
@@ -673,13 +689,34 @@ td code { display:inline-block; margin:2px 0; }
 
         <div id="sop-list"></div>
 
-        <div class="note-box">
-          <strong>สูตรอ้างอิงในแอป (ตรวจสอบความถูกต้องแล้ว)</strong>
-          <br>• <strong>FCI 70-2 (ก๊าซ Class II–IV):</strong> สมการ IEC 60534-2-1 / ISA-75.01: <code>Q (Nm³/h) = 22.4 × Cv × P1(kPa_abs) × Y × √(x / (M × T1(K) × Z))</code> โดย <code>x = min(ΔP/P1, Fk·xT)</code> และ <code>Y = 1 − x/(3·Fk·xT)</code>
-          <br>• <strong>FCI 70-2 (น้ำ Class II–IV):</strong> <code>Q (gpm) = %Class × Cv × √ΔP_psi</code> (<code>1 gpm = 3,785.41 mL/min</code>)
-          <br>• <strong>FCI 70-2 Class VI:</strong> 1 mL ≈ 6.67 bubbles (เช่น 1" = 0.15 mL/min = 1 bubble/min ด้วยท่อ ID 6 mm จุ่มลึก 3–6 mm)
-          <br>• <strong>API 598 Table 6:</strong> <code>1 mL = 16 drops</code> (น้ำ), <code>1 mL = 100 bubbles</code> (ก๊าซ); Metal-seated ≥ 2½": <code>2×NPS</code> drops/min, <code>4×NPS</code> bubbles/min
-        </div>
+        <div class="formula-list">
+  <div class="formula-card">
+    <span class="formula-tag">FCI 70-2 · ก๊าซ Class II–IV</span>
+    <p class="formula-note">สมการ IEC 60534-2-1 / ISA-75.01</p>
+    <code class="formula-eq">Q (Nm³/h) = 22.4 × Cv × P1(kPa abs) × Y × √(x / (M × T1(K) × Z))</code>
+    <p class="formula-note">x = min(ΔP/P1, Fk·xT) &nbsp;|&nbsp; Y = 1 − x/(3·Fk·xT)</p>
+  </div>
+
+  <div class="formula-card">
+    <span class="formula-tag">FCI 70-2 · น้ำ Class II–IV</span>
+    <code class="formula-eq">Q (gpm) = %Class × Cv × √ΔP(psi)</code>
+    <p class="formula-note">1 gpm = 3,785.41 mL/min</p>
+  </div>
+
+  <div class="formula-card">
+    <span class="formula-tag">FCI 70-2 · Class VI</span>
+    <code class="formula-eq">1 mL ≈ 6.67 bubbles</code>
+    <p class="formula-note">เช่น 1" = 0.15 mL/min = 1 bubble/min ด้วยท่อ ID 6 mm จุ่มลึก 3–6 mm</p>
+  </div>
+
+  <div class="formula-card">
+    <span class="formula-tag">API 598 · Table 6</span>
+    <code class="formula-eq">1 mL = 16 drops (น้ำ)</code>
+    <code class="formula-eq">1 mL = 100 bubbles (ก๊าซ)</code>
+    <p class="formula-note">Metal-seated ≥ 2½": น้ำ 2×NPS drops/min • ก๊าซ 4×NPS bubbles/min</p>
+  </div>
+</div>
+
       </div>
     </section>
 
@@ -977,7 +1014,6 @@ td code { display:inline-block; margin:2px 0; }
 
       if (std === 'ANSI/FCI') {
         cvContainer.style.display = 'block';
-        if (!cvInput.value) cvInput.value = '100';
         inletPressureInput.disabled = false;
         inletPressureInput.value = '3.5';
 
@@ -1057,9 +1093,34 @@ td code { display:inline-block; margin:2px 0; }
       return { mlMin, obsSec: dtSec, rawBubblesMin: null };
     }
 
+    function hasEmptyRequired() {
+  const std = standardSelect.value, cls = leakClassSelect.value;
+  const m = measMethodSelect.value;
+  const need = m === 'volume' ? [volVal, timeVal]
+             : m === 'flow'   ? [flowVal]
+             : [decayVol, decayDp, decayTime];
+  if (std === 'ANSI/FCI' && cls !== 'V' && cls !== 'VI') need.push(cvInput);
+  else need.push(valveSizeInput);
+  return need.some(el => el.value.trim() === '');
+}
+
+function showEmptyState() {
+  ['pin-meas','pin-allow','out-meas','out-allow','out-m3h','out-conv']
+    .forEach(id => document.getElementById(id).textContent = '—');
+  const b = document.getElementById('pin-badge');
+  b.className = 'pin-badge warn'; b.textContent = '—';
+  document.getElementById('gauge-fill').style.width = '0%';
+  document.getElementById('gauge-pct').textContent = 'รอกรอกข้อมูล';
+  const v = document.getElementById('verdict-box');
+  v.className = 'verdict info';
+  v.textContent = 'กรอกค่าในข้อ 1 และ 2 ให้ครบ ระบบจะคำนวณให้อัตโนมัติ';
+  lastReport = '';
+}
+
     function calculateLeakage() {
       errMsg.textContent = '';
       copyStatus.textContent = '';
+      if (hasEmptyRequired()) { showEmptyState(); return; }
 
       const selectedStandard = standardSelect.value;
       const medium = mediumSelect.value;
@@ -1473,12 +1534,12 @@ td code { display:inline-block; margin:2px 0; }
       mediumSelect.value = 'air';
       measMethodSelect.value = 'volume';
       cvUnitSelect.value = 'kvs';
-      cvInput.value = '100';
+      cvInput.value = '';
       xtInput.value = String(DEFAULT_XT_ANSI_FCI);
       tempCInput.value = '20';
       inletPressureInput.value = '3.5';
-      valveSizeInput.value = '4';
-      volVal.value = '5';
+      valveSizeInput.value = '';
+      volVal.value = '';
       volUnit.value = 'ml';
       timeVal.value = '1';
       timeUnit.value = 'min';
