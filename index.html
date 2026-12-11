@@ -230,26 +230,25 @@
     .debug-box summary { cursor:pointer; font-weight:500; color:var(--deep); }
     .debug-content { margin-top:8px; line-height:1.6; overflow-wrap:anywhere; }
 
-    /* ---------- Reference tables ---------- */
-    .table-wrap { border:1px solid var(--line); border-radius:12px; margin:8px 0 18px; overflow:hidden; }
-    table { width:100%; border-collapse:collapse; font-size:12.5px; table-layout:auto; }
-    th,td { padding:9px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; line-height:1.55; overflow-wrap:anywhere; }
-    th { background:var(--sky); color:var(--deep); font-weight:600; }
-    tr:last-child td { border-bottom:0; }
-    code {
-      font-family:ui-monospace,Menlo,Consolas,monospace; font-size:11.5px;
-      background:var(--sand); padding:1px 5px; border-radius:5px; color:#6a5530;
-      white-space:normal; overflow-wrap:anywhere;
-    }
-    .badge-std {
-      display:block; padding:7px 11px; border-radius:10px; font-size:13px;
-      font-weight:600; background:var(--sky); color:var(--deep); margin-bottom:6px; line-height:1.45;
-    }
-    .note-box {
-      padding:12px 13px; border-radius:12px; background:var(--sand);
-      border:1px solid #e3d9c4; color:#6a5530; font-size:12.5px; line-height:1.7;
-      margin-top:12px; overflow-wrap:anywhere;
-    }
+    /* ---------- Reference tables → การ์ดบนมือถือ ---------- */
+.table-wrap { border:0; border-radius:0; margin:8px 0 18px; overflow:visible; background:none; }
+table, tbody, tr, td { display:block; width:100%; }
+thead { display:none; }
+
+tr {
+  background:#fff; border:1px solid var(--line); border-radius:14px;
+  padding:12px 14px; margin-bottom:8px;
+}
+td {
+  padding:0; border:0; font-size:13px; line-height:1.65;
+  overflow-wrap:break-word;          /* เปลี่ยนจาก anywhere */
+}
+td:first-child { margin-bottom:8px; }
+td:first-child strong {
+  display:inline-block; padding:3px 10px; border-radius:8px;
+  background:var(--sky); color:var(--deep); font-size:12.5px; font-weight:600;
+}
+td code { display:inline-block; margin:2px 0; }
 
     /* ---------- SOP ---------- */
     .sop-prog-wrap { margin-bottom:12px; }
